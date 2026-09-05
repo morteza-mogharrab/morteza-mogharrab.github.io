@@ -91,7 +91,7 @@ export function Nav() {
               </button>
             ))}
             <a
-              href="/resume.pdf"
+              href="/Resume_Morteza_Mogharrab.pdf"
               target="_blank"
               rel="noopener noreferrer"
               className="text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors duration-150"
@@ -125,7 +125,7 @@ export function Nav() {
               </button>
             ))}
             <a
-              href="/resume.pdf"
+              href="/Resume_Morteza_Mogharrab.pdf"
               target="_blank"
               rel="noopener noreferrer"
               className="py-3 text-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors duration-150"

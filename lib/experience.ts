@@ -29,7 +29,7 @@ export const EXPERIENCE: ExperienceEntry[] = [
     period: 'Apr 2026 – Present',
     isCurrent: true,
     description: [
-      'Sole engineer responsible for the complete technical infrastructure of a Calgary oil and gas engineering firm — designed, built, and deployed from zero.',
+      'Architected and deployed the complete technical infrastructure of a Calgary oil and gas engineering firm — designed, built, and deployed from zero.',
       'Built a centralized operations portal covering project management, procurement workflows, bid spread analysis, invoice processing, field ticket management, document storage, and client relationship management — production-deployed on AWS.',
       'Implemented AI extraction pipelines for invoices, purchase orders, field tickets, and vendor proposals using OpenAI Vision with concurrent batch processing and structured JSON output.',
       'Built a P&ID Copilot module parsing engineering DXF drawings and running an LLM agent over extracted equipment topology for safety auditing and equipment inventory.',
@@ -39,7 +39,7 @@ export const EXPERIENCE: ExperienceEntry[] = [
   {
     id: 'independent',
     company: 'Independent Practice',
-    title: 'Independent Software Engineer & AI Integrator',
+    title: 'Independent AI Systems Architect',
     type: 'Self-employed',
     location: 'Edmonton, Alberta',
     period: 'Sep 2025 – Apr 2026',
@@ -60,8 +60,8 @@ export const EXPERIENCE: ExperienceEntry[] = [
     period: 'May 2024 – Aug 2025',
     isCurrent: false,
     description: [
-      'Sole engineer responsible for the entire platform — microservice architecture, frontend, mobile, data layer, and operations — scaled to 1,000+ daily active users.',
-      'Built real-time analytics dashboard aggregating 15+ data sources → 300% increase in platform intelligence.',
+      'Engineered core features and microservices across the platform — frontend, mobile, data layer, and operations — scaling the system to 1,000+ daily active users.',
+      'Built real-time analytics dashboard aggregating 15+ data sources, significantly improving operational visibility.',
       'Automated JWT auth + RBAC user governance → 60% reduction in administrative processing time.',
       'Architected 50+ reusable React Native/TypeScript components for iOS, Android, and web → 40% faster dev cycles.',
       'Built an AI automation pipeline using n8n, Gemini, and GPT-4 Vision — 200+ brand assets/day at 97.5% lower cost than manual production.',
@@ -78,6 +78,6 @@ export const EDUCATION: EducationEntry[] = [
     specialization: 'Multimedia',
     period: 'Sep 2023 – Apr 2025',
     gpa: '4.0 / 4.0',
-    award: 'Graduate Community Engagement Award · Mar 2025',
+    award: "Graduate Course-based Master's Community Engagement Award · Mar 2025",
   },
 ];

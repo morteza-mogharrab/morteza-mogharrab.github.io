@@ -27,12 +27,12 @@ export const PROJECTS: ProjectsData = {
       badge: 'Flagship · Enterprise · Confidential',
       title: 'Entrek Engineering Operations Portal',
       description:
-        'End-to-end operations platform for a Calgary oil and gas EPCM firm — project management, procurement, invoices, field tickets, AI document extraction, and P&ID engineering drawing analysis. Built solo. In production on AWS.',
+        'End-to-end operations platform for a Calgary oil and gas EPCM firm — project management, procurement, invoices, field tickets, AI document extraction, and P&ID engineering drawing analysis. Architected and deployed end-to-end. In production on AWS.',
       metrics: [
         { value: '$250K+', label: 'Agency replacement value' },
         { value: '14', label: 'Feature modules' },
         { value: '6', label: 'AI extraction engines' },
-        { value: 'Solo', label: 'Architect & engineer' },
+        { value: 'End-to-end', label: 'Architecture & engineering' },
       ],
       tags: ['React', 'TypeScript', 'FastAPI', 'PostgreSQL', 'AWS', 'Docker', 'LangChain', 'OpenAI'],
       href: '/projects/entrek',
@@ -44,7 +44,7 @@ export const PROJECTS: ProjectsData = {
       badge: 'Enterprise Platform · Mobile · AI Automation',
       title: 'Piko Digital Platform',
       description:
-        'Full-stack admin platform and cross-platform mobile app for a social platform scaled to 1,000+ daily active users — plus an AI automation pipeline that cut marketing asset production from $400 to $10 per asset.',
+        'Full-stack admin platform and cross-platform mobile app for a social platform scaled to 1,000+ daily active users — engineered core microservices, analytics, and an AI pipeline reducing asset production costs by 97.5%.',
       metrics: [
         { value: '1,000+', label: 'Daily active users' },
         { value: '300%', label: 'Analytics improvement' },

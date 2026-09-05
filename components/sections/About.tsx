@@ -17,10 +17,10 @@ const STACK_GROUPS = [
 ];
 
 const PARAGRAPHS = [
-  "I'm Mort — a software architect based in Calgary, specializing in AI-powered operational platforms for Alberta's engineering and industrial sector.",
-  'I hold a Master\'s in Computing Science from the University of Alberta (4.0 GPA), but my actual education happened building things. At Piko Digital, I owned the entire engineering platform — Spring Boot microservices, React and React Native frontends, PostgreSQL, GraphQL — scaling it to 1,000+ daily active users as the sole engineer responsible for the full stack.',
-  'At Entrek Engineering, I designed and built their complete internal operations portal from scratch — project management, procurement, bid spreads, invoices, field tickets, AI document extraction, cloud infrastructure — deployed to production on AWS in under three months. The system handles the day-to-day operations of a Calgary oil and gas engineering firm. I was the only developer.',
-  "That's the work I'm built for: taking a complex operational problem, understanding it deeply, and shipping a production system that makes expensive manual work unnecessary. I don't need a team to do it, and I don't need the requirements to be perfect before I start.",
+  "I'm Mort — a software architect based in Calgary, specializing in AI-powered operational platforms for Alberta's engineering and industrial sectors.",
+  "I hold a Master's in Computing Science from the University of Alberta (4.0 GPA), but I've always treated academia as the foundation, not the finish line. My real education comes from building and scaling complex systems. At Piko Digital, I engineered solutions across the full stack of their core platform—spanning Spring Boot microservices, React and React Native frontends, PostgreSQL, and GraphQL—helping scale the architecture to support 1,000+ daily active users.",
+  "At Entrek Engineering, I architected and deployed their entire internal operations and AI ecosystem from the ground up. In under three months, I built the secure AWS infrastructure, the deterministic AI document extraction pipelines, and the full-stack portal that manages procurement, bid spreads, field tickets, and project financials for an established Calgary engineering firm.",
+  "That is the exact work I am built for: taking a messy, ambiguous operational bottleneck, understanding the business logic deeply, and shipping a production-grade system that eliminates thousands of hours of manual work. I am comfortable owning the entire product lifecycle—from an empty repository to a deployed enterprise system—and I don't need perfect requirements to start.",
   "Outside of software: I've spent years as a community music director, played piano and synthesizer since I was a teenager, and received the University of Alberta's Graduate Community Engagement Award in 2025 for volunteer work with elderly and disabled communities. Some things matter more than shipping velocity.",
 ];
 

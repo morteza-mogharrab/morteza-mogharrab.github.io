@@ -8,18 +8,19 @@ import { Footer } from '@/components/layout/Footer';
 export const metadata = {
   title: 'Entrek Engineering Portal — Morteza Mogharrab',
   description:
-    'Case study: End-to-end operations platform for a Calgary oil and gas engineering firm — built solo, deployed to AWS.',
+    'Case study: End-to-end operations platform for a Calgary oil and gas engineering firm — architected and deployed end-to-end on AWS.',
 };
 
 const METRICS = [
   { value: '$250K+', label: 'Agency replacement value' },
-  { value: '8', label: 'Domain modules' },
+  { value: '9', label: 'Domain modules' },
   { value: '6', label: 'AI extraction pipelines' },
   { value: '< 3 months', label: 'Time to production' },
-  { value: '1', label: 'Engineer (solo)' },
+  { value: 'End-to-end', label: 'Architecture & engineering' },
 ];
 
 const MODULES = [
+  { module: 'Knowledge Base', functionality: 'Multi-modal document ingestion, citation chat', ai: '✓ Graph RAG + Reranking' },
   { module: 'Projects', functionality: 'Project lifecycle, status, deliverables', ai: '✓ PIF extraction' },
   { module: 'Procurement', functionality: 'Purchase orders, shipping, vendor quotes', ai: '✓ PO extraction' },
   { module: 'Bid Spread', functionality: 'Vendor proposals, comparison tables, leveling', ai: '✓ Proposal extraction + leveling' },
@@ -56,6 +57,7 @@ const LEARNINGS = [
 ];
 
 const OUTCOMES = [
+  { metric: 'Knowledge retrieval', before: 'Manual folder search', after: 'Citation-grounded AI chat' },
   { metric: 'Procurement tracking', before: 'Spreadsheets + email', after: 'Unified PO system with AI extraction' },
   { metric: 'Invoice processing', before: 'Manual data entry', after: 'AI extraction in < 30 seconds' },
   { metric: 'Bid evaluation', before: 'Multiple spreadsheets', after: 'Unified comparison with leveling assist' },
@@ -121,8 +123,8 @@ export default function EntrekPage() {
             </h1>
             <p className="text-lg text-[var(--text-secondary)] leading-relaxed max-w-2xl">
               Centralized operations platform for a Calgary oil and gas EPCM firm — project
-              management, procurement, AI document extraction, and cloud infrastructure.
-              Designed and built solo. In production on AWS.
+              management, procurement, AI document extraction, enterprise RAG knowledge base, and cloud infrastructure.
+              Architected and built end-to-end. In production on AWS.
             </p>
           </FadeIn>
 
@@ -166,14 +168,14 @@ export default function EntrekPage() {
                 platform.
               </p>
               <p>
-                I was engaged as the sole developer to build their entire technical
+                I was engaged to architect and build their entire technical
                 infrastructure from zero — architecture, frontend, backend, database, AI
                 integration, DevOps, and cloud deployment.
               </p>
               <p>
                 The result: a production-grade multi-module web platform deployed on AWS, with a
-                React/TypeScript frontend, FastAPI/Python backend, PostgreSQL database, and six
-                integrated AI extraction pipelines — delivered in under three months.
+                React/TypeScript frontend, FastAPI/Python backend, PostgreSQL database, an enterprise 
+                RAG knowledge base, and six integrated AI extraction pipelines — delivered in under three months.
               </p>
             </div>
           </FadeIn>
@@ -297,9 +299,25 @@ async def extract_document(file_path: str) -> dict:
             </div>
           </FadeIn>
 
+          {/* Enterprise RAG Knowledge Base */}
+          <FadeIn delay={0.05}>
+            <SectionDivider number="06" title="Enterprise RAG Knowledge Base" />
+            <div className="space-y-3 text-base text-[var(--text-secondary)] leading-relaxed">
+              <p>
+                Engineered a multi-modal document ingestion pipeline capable of processing CAD, Excel, PPTX, PDFs, and Vision inputs into a highly structured semantic search index.
+              </p>
+              <p>
+                <span className="text-[var(--text-primary)]">Pipeline:</span> Custom format chunking → embedding → graph-based retrieval → LLM reranking → multi-hop reasoning → citation-grounded AI chat.
+              </p>
+              <p>
+                This ensures that complex engineering decisions and questions are backed by exact source citations from the firm's historical project documents and regulatory directives.
+              </p>
+            </div>
+          </FadeIn>
+
           {/* Infrastructure */}
           <FadeIn delay={0.05}>
-            <SectionDivider number="06" title="Multi-Environment Infrastructure" />
+            <SectionDivider number="07" title="Multi-Environment Infrastructure" />
             <p className="text-base text-[var(--text-secondary)] leading-relaxed">
               Production and staging environments with complete isolation — separate EC2 instances,
               separate RDS databases, separate S3 buckets. Feature flags injected at Docker build
@@ -311,7 +329,7 @@ async def extract_document(file_path: str) -> dict:
 
           {/* ADR */}
           <FadeIn delay={0.05}>
-            <SectionDivider number="07" title="Architecture Decision Record" />
+            <SectionDivider number="08" title="Architecture Decision Record" />
             <div className="space-y-4">
               {ADR.map((item, i) => (
                 <div
@@ -327,7 +345,7 @@ async def extract_document(file_path: str) -> dict:
 
           {/* Outcomes */}
           <FadeIn delay={0.05}>
-            <SectionDivider number="08" title="Quantitative Outcomes" />
+            <SectionDivider number="09" title="Quantitative Outcomes" />
             <div className="overflow-x-auto">
               <table className="w-full text-sm border-collapse">
                 <thead>
@@ -352,7 +370,7 @@ async def extract_document(file_path: str) -> dict:
 
           {/* Learnings */}
           <FadeIn delay={0.05}>
-            <SectionDivider number="09" title="Engineering Learnings" />
+            <SectionDivider number="10" title="Engineering Learnings" />
             <div className="grid md:grid-cols-2 gap-4">
               {LEARNINGS.map((item, i) => (
                 <div
@@ -373,8 +391,8 @@ async def extract_document(file_path: str) -> dict:
             <div className="grid md:grid-cols-3 gap-4 mt-16">
               {[
                 {
-                  title: 'Solo full-stack ownership',
-                  body: 'Complete system designed, built, and deployed by one engineer — frontend, backend, AI pipelines, database, infrastructure, and DevOps.',
+                  title: 'End-to-end ownership',
+                  body: 'Complete system architecture designed, built, and deployed autonomously — frontend, backend, AI pipelines, database, infrastructure, and DevOps.',
                 },
                 {
                   title: 'Production infrastructure',
@@ -406,7 +424,7 @@ async def extract_document(file_path: str) -> dict:
                 {[
                   'React 19', 'TypeScript', 'Vite', 'Tailwind CSS', 'Zustand', 'TanStack Query',
                   'Python 3.12', 'FastAPI', 'SQLAlchemy 2.0', 'Alembic', 'Pydantic',
-                  'OpenAI GPT-4 Vision', 'LangChain', 'Tesseract OCR', 'ezdxf',
+                  'OpenAI GPT-4 Vision', 'LangChain', 'Graph Retrieval', 'Tesseract OCR', 'ezdxf',
                   'PostgreSQL', 'AWS EC2', 'AWS RDS', 'AWS S3', 'Route 53',
                   'Docker', 'Nginx', 'TLS 1.3',
                 ].map((tag) => (
