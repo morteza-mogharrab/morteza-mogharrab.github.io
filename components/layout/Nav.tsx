@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import { Menu, X } from 'lucide-react';
+import { useLenis } from '@/components/layout/SmoothScroll';
 
 const NAV_LINKS = [
   { label: 'About', href: '#about' },
@@ -17,6 +18,7 @@ export function Nav() {
   const [activeSection, setActiveSection] = useState<string>('');
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const lenis = useLenis();
 
   // Scroll listener for blur effect
   useEffect(() => {
@@ -30,11 +32,9 @@ export function Nav() {
   // IntersectionObserver for active section
   useEffect(() => {
     const observers: IntersectionObserver[] = [];
-
     SECTIONS.forEach((id) => {
       const el = document.getElementById(id);
       if (!el) return;
-
       const observer = new IntersectionObserver(
         ([entry]) => {
           if (entry.isIntersecting) {
@@ -43,53 +43,70 @@ export function Nav() {
         },
         { rootMargin: '-40% 0px -55% 0px', threshold: 0 }
       );
-
       observer.observe(el);
       observers.push(observer);
     });
-
     return () => observers.forEach((o) => o.disconnect());
   }, []);
 
-  const handleNavClick = useCallback((href: string) => {
-    setMobileOpen(false);
-    const id = href.replace('#', '');
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
-  }, []);
+  const handleNavClick = useCallback(
+    (href: string) => {
+      setMobileOpen(false);
+      const id = href.replace('#', '');
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (lenis) {
+        // -56 accounts for the fixed header height so the heading
+        // doesn't land hidden behind it.
+        lenis.scrollTo(el, { offset: -56, duration: 1.1 });
+      } else {
+        el.scrollIntoView({ behavior: 'smooth' });
+      }
+    },
+    [lenis]
+  );
 
   return (
     <>
       <header
         className={`fixed top-0 left-0 right-0 z-50 h-14 transition-all duration-300 ${
           isScrolled
-            ? 'backdrop-blur-md bg-[#0a0a0a]/80 border-b border-[var(--border-subtle)]'
+            ? 'backdrop-blur-md backdrop-saturate-150 bg-[var(--bg-primary)]/80 border-b border-[var(--border-subtle)]'
             : 'bg-transparent'
         }`}
       >
         <div className="max-w-4xl mx-auto px-6 h-full flex items-center justify-between">
           {/* Logo */}
-          <Link href="/" className="font-mono text-sm font-medium text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors duration-150">
+          <Link
+            href="/"
+            className="font-mono text-sm font-medium text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors duration-150"
+          >
             mm.
           </Link>
 
           {/* Desktop nav */}
           <nav className="hidden md:flex items-center gap-6">
-            {NAV_LINKS.map(({ label, href }) => (
-              <button
-                key={label}
-                onClick={() => handleNavClick(href)}
-                className={`text-sm transition-colors duration-150 cursor-pointer ${
-                  activeSection === href.replace('#', '')
-                    ? 'text-[var(--text-primary)]'
-                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-                }`}
-              >
-                {label}
-              </button>
-            ))}
+            {NAV_LINKS.map(({ label, href }) => {
+              const isActive = activeSection === href.replace('#', '');
+              return (
+                <button
+                  key={label}
+                  onClick={() => handleNavClick(href)}
+                  className={`relative py-1 text-sm transition-colors duration-150 cursor-pointer ${
+                    isActive
+                      ? 'text-[var(--text-primary)]'
+                      : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                  }`}
+                >
+                  {label}
+                  <span
+                    className={`absolute -bottom-0.5 left-0 right-0 h-px bg-[var(--accent)] origin-left transition-transform duration-200 ${
+                      isActive ? 'scale-x-100' : 'scale-x-0'
+                    }`}
+                  />
+                </button>
+              );
+            })}
             <a
               href="/Resume_Morteza_Mogharrab.pdf"
               target="_blank"

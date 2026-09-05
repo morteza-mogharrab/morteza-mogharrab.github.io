@@ -24,15 +24,14 @@ export function Experience() {
             {EXPERIENCE.map((entry, i) => (
               <FadeIn key={entry.id} delay={i * 0.06}>
                 <div className="relative pl-8 pb-12">
-                  {/* Dot */}
+                  {/* Dot — current role uses the signal-blue accent, like a status light */}
                   <div
                     className={`absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full border-2 border-[var(--bg-primary)] ${
                       entry.isCurrent
-                        ? 'bg-[var(--text-primary)] animate-pulse-slow'
+                        ? 'bg-[var(--accent)] animate-pulse-slow'
                         : 'bg-[var(--border-strong)]'
                     }`}
                   />
-
                   {/* Meta */}
                   <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 mb-1.5">
                     <span className="text-xs text-[var(--text-tertiary)] font-medium">
@@ -45,12 +44,10 @@ export function Experience() {
                     <span className="text-xs text-[var(--text-muted)]">·</span>
                     <span className="text-xs text-[var(--text-tertiary)]">{entry.location}</span>
                   </div>
-
                   {/* Title */}
                   <h3 className="text-base font-medium text-[var(--text-primary)] mb-3">
                     {entry.title}
                   </h3>
-
                   {/* Description bullets */}
                   <ul className="space-y-1.5">
                     {entry.description.map((line, j) => (
@@ -63,7 +60,6 @@ export function Experience() {
                       </li>
                     ))}
                   </ul>
-
                   {/* Tags */}
                   <div className="flex flex-wrap gap-1.5 mt-4">
                     {entry.tags.map((tag) => (
@@ -82,15 +78,12 @@ export function Experience() {
             <p className="font-mono text-xs tracking-widest uppercase text-[var(--text-tertiary)] mb-8">
               Education
             </p>
-
             <div className="relative ml-4">
               <div className="absolute left-0 top-0 bottom-0 border-l border-[var(--border-subtle)]" />
-
               <div className="space-y-0">
                 {EDUCATION.map((edu, i) => (
                   <div key={i} className="relative pl-8 pb-8">
                     <div className="absolute -left-[5px] top-1.5 w-2 h-2 rounded-full bg-[var(--border-subtle)] border-2 border-[var(--bg-primary)]" />
-
                     <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 mb-1">
                       <span className="text-xs text-[var(--text-tertiary)] font-medium">
                         {edu.school}
@@ -100,14 +93,12 @@ export function Experience() {
                       <span className="text-xs text-[var(--text-muted)]">·</span>
                       <span className="text-xs text-[var(--text-tertiary)]">GPA {edu.gpa}</span>
                     </div>
-
                     <h3 className="text-sm font-medium text-[var(--text-primary)] mb-1">
                       {edu.degree}
                       <span className="font-normal text-[var(--text-secondary)]">
                         {' '} — {edu.specialization}
                       </span>
                     </h3>
-
                     {edu.award && (
                       <p className="text-xs text-[var(--text-tertiary)]">{edu.award}</p>
                     )}

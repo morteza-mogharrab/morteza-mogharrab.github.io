@@ -2,60 +2,101 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ============================================================
+   Design tokens
+   A cool, precise dark theme grounded in the subject matter —
+   engineering blueprints and industrial control systems — with
+   one deliberate signal-blue accent, used sparingly.
+   ============================================================ */
 :root {
-  --bg-primary: #0a0a0a;
-  --bg-secondary: #111111;
-  --bg-tertiary: #1a1a1a;
-  --bg-hover: #161616;
-  --border-subtle: #1f1f1f;
-  --border-default: #2a2a2a;
-  --border-strong: #3a3a3a;
-  --text-primary: #f0f0f0;
-  --text-secondary: #a0a0a0;
-  --text-tertiary: #606060;
-  --text-muted: #404040;
-  --accent: #e8e8e8;
-  --code-bg: #0f0f0f;
-  --code-border: #1a1a1a;
-  --code-text: #d4d4d4;
-  --code-comment: #6a9955;
-  --code-keyword: #c586c0;
-  --code-string: #ce9178;
-  --code-number: #b5cea8;
-  --code-function: #dcdcaa;
+  color-scheme: dark;
+
+  /* Surfaces */
+  --bg-primary: #08090c;
+  --bg-secondary: #10131a;
+  --bg-tertiary: #171b23;
+  --bg-hover: #1b2029;
+
+  /* Borders */
+  --border-subtle: rgba(255, 255, 255, 0.055);
+  --border-default: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.2);
+
+  /* Text */
+  --text-primary: #f4f5f7;
+  --text-secondary: #9ba2ae;
+  --text-tertiary: #6b7280;
+  --text-muted: #454a54;
+
+  /* Accent — used deliberately, in a handful of places */
+  --accent: #2563eb;
+
+  /* Code blocks (case-study pages) */
+  --code-bg: #0b0d12;
+  --code-border: rgba(255, 255, 255, 0.08);
+  --code-text: #d8dce3;
+  --code-function: #79c0ff;
 }
 
 html {
-  scroll-behavior: smooth;
+  background: var(--bg-primary);
+  scrollbar-color: var(--border-strong) var(--bg-primary);
+  scrollbar-width: thin;
 }
 
 body {
-  background-color: var(--bg-primary);
+  background: var(--bg-primary);
   color: var(--text-primary);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--accent);
+  color: #ffffff;
 }
 
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 10px;
+  height: 10px;
 }
 ::-webkit-scrollbar-track {
   background: var(--bg-primary);
 }
 ::-webkit-scrollbar-thumb {
   background: var(--border-strong);
-  border-radius: 3px;
+  border-radius: 999px;
+  border: 2px solid var(--bg-primary);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--text-muted);
-}
-
-::selection {
-  background: var(--border-strong);
-  color: var(--text-primary);
+  background: var(--text-tertiary);
 }
 
 :focus-visible {
-  outline: 2px solid var(--text-tertiary);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Blueprint grid — decorative backdrop behind the hero only.
+   A quiet nod to the engineering drawings (P&ID, schematics)
+   this work is actually about, not a generic texture. */
+.bg-blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, black 0%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, black 0%, transparent 75%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
 }
