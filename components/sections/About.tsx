@@ -32,7 +32,7 @@ export function About() {
     >
       <div className="max-w-4xl mx-auto px-6">
         <FadeIn>
-          <SectionHeader number="01" label="About" headline="I build the software, then I build it right." />
+          <SectionHeader number="01" label="About" headline="I build software. I build it right." />
         </FadeIn>
 
         <div className="grid md:grid-cols-[1fr_280px] gap-12 md:gap-16 mt-12">
