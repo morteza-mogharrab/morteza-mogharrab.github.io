@@ -1,40 +1,41 @@
 import Link from 'next/link';
-import { ArrowLeft, ExternalLink } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { FadeIn } from '@/components/ui/FadeIn';
 import { TechPill } from '@/components/ui/TechPill';
 import { Nav } from '@/components/layout/Nav';
 import { Footer } from '@/components/layout/Footer';
 
 export const metadata = {
-  title: 'Entrek Engineering Portal — Morteza Mogharrab',
+  title: 'Entrek Engineering Platform — Morteza Mogharrab',
   description:
-    'Case study: End-to-end operations platform for a Calgary oil and gas engineering firm — architected and deployed end-to-end on AWS.',
+    'Case study: AI-integrated operations and knowledge platform for a Calgary oil and gas engineering firm — RAG, Text-to-SQL, P&ID copilot, automated reports, and bid automation, deployed on AWS.',
 };
 
-const METRICS = [
-  { value: '$250K+', label: 'Agency replacement value' },
-  { value: '9', label: 'Domain modules' },
-  { value: '6', label: 'AI extraction pipelines' },
-  { value: '< 3 months', label: 'Time to production' },
-  { value: 'End-to-end', label: 'Architecture & engineering' },
-];
-
 const MODULES = [
-  { module: 'Knowledge Base', functionality: 'Multi-modal document ingestion, citation chat', ai: '✓ Graph RAG + Reranking' },
+  { module: 'Knowledge Base', functionality: 'Multi-modal document ingestion, citation-grounded chat, Text-to-SQL', ai: '✓ Graph RAG + Reranking + Text-to-SQL' },
+  { module: 'Report Studio', functionality: 'DBM rewriting, revision, DOCX/PDF export', ai: '✓ DBM rewriting engine' },
   { module: 'Projects', functionality: 'Project lifecycle, status, deliverables', ai: '✓ PIF extraction' },
   { module: 'Procurement', functionality: 'Purchase orders, shipping, vendor quotes', ai: '✓ PO extraction' },
   { module: 'Bid Spread', functionality: 'Vendor proposals, comparison tables, leveling', ai: '✓ Proposal extraction + leveling' },
   { module: 'Invoices', functionality: 'Invoice management, approval workflows', ai: '✓ Invoice extraction' },
   { module: 'Field Tickets', functionality: 'Field operations documentation', ai: '✓ Field ticket extraction' },
   { module: 'Cost Codes', functionality: 'Project cost structure, client mappings', ai: '✓ AI categorization' },
-  { module: 'Budget', functionality: 'Budget tracking, burn analysis, reporting', ai: '✓ Budget extraction' },
-  { module: 'P&ID Copilot', functionality: 'Engineering drawing analysis, topology', ai: '✓ LLM agent' },
+  { module: 'Budget', functionality: 'Budget tracking, burn charts, reporting', ai: '✓ Budget extraction' },
+  { module: 'P&ID Copilot', functionality: 'Engineering drawing analysis, topology, safety audits', ai: '✓ LLM agent' },
   { module: 'Clients', functionality: 'Client relationship management', ai: '—' },
   { module: 'Vendors', functionality: 'Vendor registry, document vault', ai: '—' },
-  { module: 'Documents', functionality: 'Hierarchical folder system', ai: '—' },
-  { module: 'Dashboard', functionality: 'KPIs, charts, activity feed', ai: '—' },
+  { module: 'Documents', functionality: 'Hierarchical folder system, document-level access', ai: '—' },
+  { module: 'Dashboard', functionality: 'KPIs, financial charts, activity feed', ai: '—' },
   { module: 'Meeting Minutes', functionality: 'Rich text editor, PDF/DOCX export', ai: '—' },
-  { module: 'Users', functionality: 'Admin management, RBAC', ai: '—' },
+  { module: 'Users', functionality: 'Admin management, Microsoft SSO, RBAC', ai: '—' },
+];
+
+const METRICS = [
+  { value: String(MODULES.length), label: 'Feature modules' },
+  { value: '6', label: 'AI extraction pipelines' },
+  { value: '2', label: 'Isolated environments' },
+  { value: 'SSO + RBAC', label: 'Azure AD, feature & document level' },
+  { value: 'End-to-end', label: 'Architecture & engineering' },
 ];
 
 const LEARNINGS = [
@@ -54,16 +55,22 @@ const LEARNINGS = [
     title: 'Defensive merging matters for multi-page documents',
     body: 'A 70-page proposal might have the vendor name on page 1 and the total price on page 47. The merge strategy was designed after observing how information distributes across real documents. Generic "take first batch" strategies fail in practice.',
   },
+  {
+    title: 'Agents need structure and unstructured data in one loop',
+    body: 'Engineering questions rarely live in one place: the numbers are in a database, the reasoning is in a document. Giving one agent both a Text-to-SQL tool and a citation-grounded retrieval tool, with multi-hop reasoning to combine them, answers questions neither could alone.',
+  },
 ];
 
 const OUTCOMES = [
   { metric: 'Knowledge retrieval', before: 'Manual folder search', after: 'Citation-grounded AI chat' },
+  { metric: 'Data questions', before: 'Ad hoc spreadsheet digging', after: 'Text-to-SQL agent across databases and documents' },
   { metric: 'Procurement tracking', before: 'Spreadsheets + email', after: 'Unified PO system with AI extraction' },
   { metric: 'Invoice processing', before: 'Manual data entry', after: 'AI extraction in < 30 seconds' },
   { metric: 'Bid evaluation', before: 'Multiple spreadsheets', after: 'Unified comparison with leveling assist' },
+  { metric: 'Technical reports', before: 'Manual DBM rewrites', after: 'AI rewriting + Report Studio with DOCX/PDF export' },
   { metric: 'Field documentation', before: 'Paper forms', after: 'Digital with AI extraction' },
-  { metric: 'Project visibility', before: 'Siloed per person', after: 'Dashboard with real-time KPIs' },
-  { metric: 'Document storage', before: 'Email attachments', after: 'Hierarchical vault with search' },
+  { metric: 'Project visibility', before: 'Siloed per person', after: 'Dashboard with real-time financial burn charts' },
+  { metric: 'Document storage', before: 'Email attachments', after: 'Hierarchical vault with search and access control' },
   { metric: 'Engineering drawings', before: 'Static PDF/DXF', after: 'Queryable via LLM agent' },
 ];
 
@@ -83,6 +90,10 @@ const ADR = [
   {
     q: 'Why not a task queue for AI extraction?',
     a: 'The documents are small enough that asyncio.gather() within a single request lifecycle provides sufficient concurrency. A task queue adds operational complexity — Redis, worker processes, monitoring — without meaningful benefit at current scale. Explicit decision to revisit as volume grows.',
+  },
+  {
+    q: 'Why Microsoft SSO with two levels of RBAC?',
+    a: 'The firm already lives in Microsoft 365, so Azure AD sign-in removes a second set of credentials. Feature-level RBAC controls which modules a person can use; document-level RBAC controls which files they can see. Engineering and commercial documents have different audiences, so one layer was not enough.',
   },
 ];
 
@@ -106,7 +117,7 @@ export default function EntrekPage() {
           {/* Header */}
           <FadeIn>
             <div className="flex flex-wrap gap-2 mb-6">
-              {['Flagship', 'Full-Stack', 'Industrial SaaS', 'Confidential'].map((b) => (
+              {['Flagship', 'Full-Stack', 'Industrial AI', 'Confidential'].map((b) => (
                 <span
                   key={b}
                   className="font-mono text-xs tracking-widest uppercase text-[var(--text-tertiary)] border border-[var(--border-subtle)] rounded-full px-2.5 py-0.5"
@@ -119,12 +130,13 @@ export default function EntrekPage() {
             <h1 className="text-4xl font-semibold tracking-tight text-[var(--text-primary)] mb-4">
               Entrek Engineering
               <br />
-              Operations Portal
+              Operations & AI Platform
             </h1>
             <p className="text-lg text-[var(--text-secondary)] leading-relaxed max-w-2xl">
-              Centralized operations platform for a Calgary oil and gas EPCM firm — project
-              management, procurement, AI document extraction, enterprise RAG knowledge base, and cloud infrastructure.
-              Architected and built end-to-end. In production on AWS.
+              AI-integrated operations and knowledge platform for a Calgary oil and gas EPCM firm —
+              enterprise RAG with Text-to-SQL, P&ID copilot, automated engineering reports,
+              procurement and bid automation, and a full-stack operations portal. Built from an
+              empty repository and deployed on AWS. Ongoing.
             </p>
           </FadeIn>
 
@@ -168,14 +180,16 @@ export default function EntrekPage() {
                 platform.
               </p>
               <p>
-                I was engaged to architect and build their entire technical
-                infrastructure from zero — architecture, frontend, backend, database, AI
-                integration, DevOps, and cloud deployment.
+                I&apos;m building their technical platform from zero — architecture, frontend,
+                backend, database, AI integration, DevOps, and cloud deployment — as the
+                engineer responsible for the system end to end.
               </p>
               <p>
-                The result: a production-grade multi-module web platform deployed on AWS, with a
-                React/TypeScript frontend, FastAPI/Python backend, PostgreSQL database, an enterprise 
-                RAG knowledge base, and six integrated AI extraction pipelines — delivered in under three months.
+                The result so far: a production multi-module web platform on AWS with a
+                React/TypeScript frontend, FastAPI/Python backend, PostgreSQL database, Microsoft
+                SSO with role-based access control, an enterprise RAG knowledge base with
+                Text-to-SQL, an AI report-writing engine, and six integrated AI extraction
+                pipelines. It continues to grow as new workflows move onto it.
               </p>
             </div>
           </FadeIn>
@@ -187,19 +201,19 @@ export default function EntrekPage() {
               {[
                 {
                   label: 'Frontend',
-                  content: `React 19 · TypeScript · Vite · Tailwind CSS\nZustand · TanStack Query · Zod · React Hook Form\nRecharts · Framer Motion · Feature-Sliced Design`,
+                  content: `React 19 · TypeScript · Vite · Tailwind CSS\nZustand · TanStack Query · Zod · React Hook Form\nRecharts · Framer Motion · Feature-Sliced Design\nReport Studio (interactive report editor)`,
                 },
                 {
                   label: 'Backend',
-                  content: `Python 3.12 · FastAPI · SQLAlchemy 2.0 · Alembic · Pydantic\nPostgreSQL (AWS RDS) · JWT authentication · RBAC\nAWS S3 (file storage) · APScheduler (notifications)`,
+                  content: `Python 3.12 · FastAPI · SQLAlchemy 2.0 · Alembic · Pydantic\nPostgreSQL (AWS RDS) · JWT authentication\nMicrosoft SSO (Azure AD) · feature + document-level RBAC\nAWS S3 (file storage) · APScheduler (notifications)`,
                 },
                 {
                   label: 'AI & Document Processing',
-                  content: `OpenAI GPT-4 Vision · AsyncOpenAI · asyncio.gather()\nTesseract OCR (orientation correction + preprocessing)\nLibreOffice (document conversion) · ODA SDK (DXF/CAD)\npdfplumber · python-docx · pdf2image`,
+                  content: `OpenAI GPT-4 Vision · AsyncOpenAI · asyncio.gather()\nLangChain / LangGraph agents · Graph retrieval · LLM reranking\nText-to-SQL reasoning engine\nTesseract OCR · LibreOffice · ODA SDK (DXF/CAD)\npdfplumber · python-docx · pdf2image`,
                 },
                 {
                   label: 'Infrastructure',
-                  content: `AWS EC2 · AWS RDS PostgreSQL · AWS S3 · Route 53 · VPC\nDocker + Docker Compose · Nginx · Let's Encrypt TLS 1.3\nStaging + Production environments\nFeature flags via Vite build arguments`,
+                  content: `AWS EC2 · AWS RDS PostgreSQL · AWS S3 · Route 53 · VPC\nDocker + Docker Compose · Nginx · Let's Encrypt TLS 1.3\nSeparate staging + production environments\nFeature flags via Vite build arguments`,
                 },
               ].map((block) => (
                 <div
@@ -280,44 +294,69 @@ async def extract_document(file_path: str) -> dict:
 
           {/* P&ID Copilot */}
           <FadeIn delay={0.05}>
-            <SectionDivider number="05" title="P&ID Copilot (Engineering Drawing Intelligence)" />
+            <SectionDivider number="05" title="P&ID Intelligence Copilot" />
             <div className="space-y-3 text-base text-[var(--text-secondary)] leading-relaxed">
               <p>
-                Most novel module. Parses DXF CAD files (engineering process-and-instrumentation
-                diagrams) using ezdxf, extracts equipment topology, and runs an LLM agent over the
-                extracted data for safety auditing, equipment inventory, and Q&A.
+                Parses DXF CAD files (engineering process-and-instrumentation diagrams) with
+                deterministic geometry extraction, maps equipment topology, and runs an LLM agent
+                over the extracted data for process safety audits, equipment inventory, and Q&A.
+                Keeping the parsing deterministic means the agent reasons over facts, not guesses.
               </p>
               <p>
                 <span className="text-[var(--text-primary)]">Pipeline:</span> DXF → geometry
-                extraction → equipment classification → topology graph → LangChain agent →
-                structured output.
-              </p>
-              <p>
-                This is the kind of feature that would take a consultant 3–4 weeks to scope. I
-                built it as one module of fourteen.
+                extraction → equipment classification → topology graph → LLM agent → structured
+                output.
               </p>
             </div>
           </FadeIn>
 
-          {/* Enterprise RAG Knowledge Base */}
+          {/* Enterprise RAG + Text-to-SQL */}
           <FadeIn delay={0.05}>
-            <SectionDivider number="06" title="Enterprise RAG Knowledge Base" />
+            <SectionDivider number="06" title="Enterprise AI Knowledge Base & Text-to-SQL" />
             <div className="space-y-3 text-base text-[var(--text-secondary)] leading-relaxed">
               <p>
-                Engineered a multi-modal document ingestion pipeline capable of processing CAD, Excel, PPTX, PDFs, and Vision inputs into a highly structured semantic search index.
+                A multi-modal ingestion pipeline processes CAD, Excel, PPTX, PDFs, and Vision
+                inputs into a structured semantic index, with graph-based retrieval and LLM
+                reranking on top.
               </p>
               <p>
-                <span className="text-[var(--text-primary)]">Pipeline:</span> Custom format chunking → embedding → graph-based retrieval → LLM reranking → multi-hop reasoning → citation-grounded AI chat.
+                <span className="text-[var(--text-primary)]">Document pipeline:</span> format-aware
+                chunking → embedding → graph-based retrieval → LLM reranking → multi-hop reasoning
+                → citation-grounded AI chat.
               </p>
               <p>
-                This ensures that complex engineering decisions and questions are backed by exact source citations from the firm's historical project documents and regulatory directives.
+                <span className="text-[var(--text-primary)]">Text-to-SQL:</span> a reasoning engine
+                lets agents query the structured relational database and pull context from
+                unstructured documents in the same conversation, combining both through multi-hop
+                reasoning. Answers stay grounded in exact source citations from the firm&apos;s
+                historical project documents and regulatory directives.
+              </p>
+            </div>
+          </FadeIn>
+
+          {/* Automated Engineering Reports */}
+          <FadeIn delay={0.05}>
+            <SectionDivider number="07" title="Automated Engineering Reports (DBM)" />
+            <div className="space-y-3 text-base text-[var(--text-secondary)] leading-relaxed">
+              <p>
+                An AI-driven Design Basis Memorandum (DBM) rewriting engine paired with an
+                interactive Report Studio frontend. Engineers generate a report, revise sections
+                with AI assistance, and export the finished document as DOCX or PDF.
+              </p>
+              <p>
+                <span className="text-[var(--text-primary)]">Flow:</span> source material →
+                AI rewriting engine → interactive revision in Report Studio → DOCX / PDF export.
               </p>
             </div>
           </FadeIn>
 
           {/* Infrastructure */}
           <FadeIn delay={0.05}>
-            <SectionDivider number="07" title="Multi-Environment Infrastructure" />
+            <SectionDivider number="08" title="Security & Multi-Environment Infrastructure" />
+            <p className="text-base text-[var(--text-secondary)] leading-relaxed mb-4">
+              Authentication runs through Microsoft SSO (Azure AD), with granular feature-level
+              and document-level role-based access control layered on top.
+            </p>
             <p className="text-base text-[var(--text-secondary)] leading-relaxed">
               Production and staging environments with complete isolation — separate EC2 instances,
               separate RDS databases, separate S3 buckets. Feature flags injected at Docker build
@@ -329,7 +368,7 @@ async def extract_document(file_path: str) -> dict:
 
           {/* ADR */}
           <FadeIn delay={0.05}>
-            <SectionDivider number="08" title="Architecture Decision Record" />
+            <SectionDivider number="09" title="Architecture Decision Record" />
             <div className="space-y-4">
               {ADR.map((item, i) => (
                 <div
@@ -345,12 +384,12 @@ async def extract_document(file_path: str) -> dict:
 
           {/* Outcomes */}
           <FadeIn delay={0.05}>
-            <SectionDivider number="09" title="Quantitative Outcomes" />
+            <SectionDivider number="10" title="Before & After" />
             <div className="overflow-x-auto">
               <table className="w-full text-sm border-collapse">
                 <thead>
                   <tr className="border-b border-[var(--border-subtle)]">
-                    <th className="text-left py-3 pr-6 text-xs uppercase tracking-wide text-[var(--text-tertiary)] font-normal">Metric</th>
+                    <th className="text-left py-3 pr-6 text-xs uppercase tracking-wide text-[var(--text-tertiary)] font-normal">Area</th>
                     <th className="text-left py-3 pr-6 text-xs uppercase tracking-wide text-[var(--text-tertiary)] font-normal">Before</th>
                     <th className="text-left py-3 text-xs uppercase tracking-wide text-[var(--text-tertiary)] font-normal">After</th>
                   </tr>
@@ -370,7 +409,7 @@ async def extract_document(file_path: str) -> dict:
 
           {/* Learnings */}
           <FadeIn delay={0.05}>
-            <SectionDivider number="10" title="Engineering Learnings" />
+            <SectionDivider number="11" title="Engineering Learnings" />
             <div className="grid md:grid-cols-2 gap-4">
               {LEARNINGS.map((item, i) => (
                 <div
@@ -391,16 +430,16 @@ async def extract_document(file_path: str) -> dict:
             <div className="grid md:grid-cols-3 gap-4 mt-16">
               {[
                 {
-                  title: 'End-to-end ownership',
-                  body: 'Complete system architecture designed, built, and deployed autonomously — frontend, backend, AI pipelines, database, infrastructure, and DevOps.',
+                  title: 'Full-stack scope',
+                  body: 'Architecture, frontend, backend, AI pipelines, database, infrastructure, and DevOps — designed and built as one coherent system.',
                 },
                 {
                   title: 'Production infrastructure',
-                  body: 'AWS EC2, RDS, S3, Route 53 with separate staging and production environments, TLS 1.3, Docker, health checks, and multi-stage builds.',
+                  body: 'AWS EC2, RDS, S3, Route 53 with separate staging and production environments, Microsoft SSO, TLS 1.3, Docker, and health checks.',
                 },
                 {
                   title: 'Industrial domain depth',
-                  body: 'Built for oil and gas EPCM operations — bid spreads, field tickets, procurement, P&ID drawings. The domain knowledge is inseparable from the technical execution.',
+                  body: 'Built for oil and gas EPCM operations — bid spreads, field tickets, procurement, P&ID drawings, design basis reports. The domain knowledge is inseparable from the technical execution.',
                 },
               ].map((card) => (
                 <div
@@ -424,7 +463,8 @@ async def extract_document(file_path: str) -> dict:
                 {[
                   'React 19', 'TypeScript', 'Vite', 'Tailwind CSS', 'Zustand', 'TanStack Query',
                   'Python 3.12', 'FastAPI', 'SQLAlchemy 2.0', 'Alembic', 'Pydantic',
-                  'OpenAI GPT-4 Vision', 'LangChain', 'Graph Retrieval', 'Tesseract OCR', 'ezdxf',
+                  'OpenAI GPT-4 Vision', 'LangChain', 'LangGraph', 'Graph Retrieval', 'Text-to-SQL',
+                  'Tesseract OCR', 'ezdxf', 'Azure AD SSO', 'RBAC',
                   'PostgreSQL', 'AWS EC2', 'AWS RDS', 'AWS S3', 'Route 53',
                   'Docker', 'Nginx', 'TLS 1.3',
                 ].map((tag) => (

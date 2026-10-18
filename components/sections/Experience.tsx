@@ -10,8 +10,8 @@ export function Experience() {
         <FadeIn>
           <SectionHeader number="03" label="Experience" headline="Work history" />
           <p className="text-[var(--text-secondary)] text-base mt-4 mb-12">
-            Five years of production systems — from SMB consulting to enterprise platforms to
-            industrial AI. Always end-to-end, always accountable for outcomes.
+            Production systems from social-platform scale to industrial AI — full-stack
+            scope, accountable for outcomes.
           </p>
         </FadeIn>
 

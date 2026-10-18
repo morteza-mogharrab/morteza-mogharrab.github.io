@@ -7,7 +7,7 @@ const METRICS = [
   { value: '1,000+', label: 'Daily active users scaled' },
   { value: '4.0 / 4.0', label: 'MSc GPA · Univ. of Alberta' },
   { value: '240×', label: 'Audit speed-up via AI agent' },
-  { value: '$250K+', label: 'Enterprise systems delivered' },
+  { value: '450+', label: 'Records/min LLM pipeline' },
 ];
 
 const fadeUp = {
@@ -42,7 +42,7 @@ export function Hero() {
           variants={fadeUp}
           className="font-mono text-xs tracking-widest uppercase text-[var(--text-tertiary)] mb-8"
         >
-          // Software Architect · Industrial AI Systems · Alberta, Canada
+          // Software Architect · AI Systems · Industrial Applications · Calgary, AB
         </motion.p>
 
         {/* Name */}
@@ -66,10 +66,9 @@ export function Hero() {
           variants={fadeUp}
           className="text-lg md:text-xl text-[var(--text-secondary)] max-w-xl leading-relaxed mb-10"
         >
-          I design and build software that replaces expensive manual workflows in
-          Alberta&apos;s industrial sector — from full-stack engineering portals that run
-          oil and gas operations, to AI agents that complete compliance audits in
-          under 30 seconds.
+          I build AI systems that turn messy operational work into production software for
+          Alberta&apos;s industrial sector — from RAG knowledge bases and P&amp;ID copilots for
+          an engineering firm, to agents that complete compliance audits in under 30 seconds.
         </motion.p>
 
         {/* CTAs */}

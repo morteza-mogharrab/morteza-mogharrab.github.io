@@ -8,7 +8,7 @@ import { Footer } from '@/components/layout/Footer';
 export const metadata = {
   title: 'Piko Digital Platform — Morteza Mogharrab',
   description:
-    'Case study: Admin dashboard and cross-platform mobile app scaled to 1,000+ daily active users.',
+    'Case study: Admin dashboard and cross-platform mobile app work on a platform scaled to 1,000+ daily active users.',
 };
 
 const METRICS = [
@@ -60,7 +60,7 @@ export default function PikoPage() {
               Piko Digital Platform
             </h1>
             <p className="text-lg text-[var(--text-secondary)] leading-relaxed max-w-2xl">
-              Complete admin infrastructure and cross-platform mobile app for a production social
+              Admin infrastructure and cross-platform mobile app work on a production social
               platform — 1,000+ daily active users, 300% analytics improvement, 60% reduction in
               admin overhead.
             </p>
@@ -94,9 +94,9 @@ export default function PikoPage() {
             <SectionDivider number="01" title="Overview" />
             <p className="text-base text-[var(--text-secondary)] leading-relaxed">
               PetoKingdom (Piko) is a social platform for pet owners — profiles, community, events,
-              messaging. This case study covers two systems: the admin platform that made operating
-              a 1,000+ user production platform manageable for a lean team, and the cross-platform
-              mobile and web application that end users interact with.
+              messaging. This case study covers my work across two systems: the admin platform that
+              made operating a 1,000+ user production platform manageable for a lean team, and the
+              cross-platform mobile and web application that end users interact with.
             </p>
           </FadeIn>
 
@@ -159,10 +159,11 @@ ORDER BY month DESC`} />
           <FadeIn delay={0.05}>
             <SectionDivider number="04" title="JWT Authentication + 4-Tier RBAC" />
             <p className="text-base text-[var(--text-secondary)] leading-relaxed">
-              Complete security infrastructure built foundational — stateless JWT with access +
+              Security infrastructure for the admin platform — stateless JWT with access +
               refresh token rotation, BCrypt password hashing, 4-tier role hierarchy (Super Admin →
               Viewer), granular permission system, account lockout after failed attempts, and
-              comprehensive audit logging. Zero security incidents post-launch.
+              comprehensive audit logging. Automating user governance cut administrative
+              processing time by 60%. Zero security incidents post-launch.
             </p>
           </FadeIn>
 
@@ -259,9 +260,18 @@ public class UserService {
 };`} />
           </FadeIn>
 
+          {/* Team & process */}
+          <FadeIn delay={0.05}>
+            <SectionDivider number="11" title="Team & Process" />
+            <p className="text-base text-[var(--text-secondary)] leading-relaxed">
+              Mentored 3 interns and authored 20+ technical SOPs, cutting developer onboarding
+              time by 40%.
+            </p>
+          </FadeIn>
+
           {/* Results */}
           <FadeIn delay={0.05}>
-            <SectionDivider number="11" title="Quantitative Results" />
+            <SectionDivider number="12" title="Quantitative Results" />
             <div className="overflow-x-auto">
               <table className="w-full text-sm border-collapse">
                 <thead>
