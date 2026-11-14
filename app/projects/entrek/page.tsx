@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import { FadeIn } from '@/components/ui/FadeIn';
@@ -5,10 +6,19 @@ import { TechPill } from '@/components/ui/TechPill';
 import { Nav } from '@/components/layout/Nav';
 import { Footer } from '@/components/layout/Footer';
 
-export const metadata = {
+export const metadata: Metadata = {
   title: 'Entrek Engineering Platform — Morteza Mogharrab',
   description:
-    'Case study: AI-integrated operations and knowledge platform for a Calgary oil and gas engineering firm — RAG, Text-to-SQL, P&ID copilot, automated reports, and bid automation, deployed on AWS.',
+    'Case study: AI-integrated operations and knowledge platform for a Calgary oil and gas engineering firm — RAG, Text-to-SQL, P&ID copilot, automated reports, bid automation and industry intelligence, deployed on AWS.',
+  alternates: { canonical: '/projects/entrek' },
+  openGraph: {
+    title: 'Entrek Engineering Platform — Morteza Mogharrab',
+    description:
+      'Case study: AI-integrated operations and knowledge platform for a Calgary oil and gas engineering firm — RAG, Text-to-SQL, P&ID copilot, automated reports, bid automation and industry intelligence, deployed on AWS.',
+    url: '/projects/entrek',
+    type: 'article',
+    images: ['/og-image.png'],
+  },
 };
 
 const MODULES = [
@@ -22,6 +32,7 @@ const MODULES = [
   { module: 'Cost Codes', functionality: 'Project cost structure, client mappings', ai: '✓ AI categorization' },
   { module: 'Budget', functionality: 'Budget tracking, burn charts, reporting', ai: '✓ Budget extraction' },
   { module: 'P&ID Copilot', functionality: 'Engineering drawing analysis, topology, safety audits', ai: '✓ LLM agent' },
+  { module: 'Industry Intelligence', functionality: 'Client & competitor watch list, briefings, opportunity pipeline, trends, entity directory', ai: '✓ LLM web research + RAG assistant' },
   { module: 'Clients', functionality: 'Client relationship management', ai: '—' },
   { module: 'Vendors', functionality: 'Vendor registry, document vault', ai: '—' },
   { module: 'Documents', functionality: 'Hierarchical folder system, document-level access', ai: '—' },
@@ -33,9 +44,9 @@ const MODULES = [
 const METRICS = [
   { value: String(MODULES.length), label: 'Feature modules' },
   { value: '6', label: 'AI extraction pipelines' },
-  { value: '2', label: 'Isolated environments' },
+  { value: '2 days → <1 hr', label: 'Bid leveling per package' },
+  { value: '2 days → 2 hrs', label: 'DBM first draft' },
   { value: 'SSO + RBAC', label: 'Azure AD, feature & document level' },
-  { value: 'End-to-end', label: 'Architecture & engineering' },
 ];
 
 const LEARNINGS = [
@@ -56,22 +67,27 @@ const LEARNINGS = [
     body: 'A 70-page proposal might have the vendor name on page 1 and the total price on page 47. The merge strategy was designed after observing how information distributes across real documents. Generic "take first batch" strategies fail in practice.',
   },
   {
+    title: 'Make the model cite, then check the citations in code',
+    body: 'Every briefing, trend note and answer in the intelligence module must cite the ids of the findings it used. Code verifies each id against what was actually retrieved and drops anything it cannot match, so a confident-sounding sentence with no source never reaches an executive.',
+  },
+  {
     title: 'Agents need structure and unstructured data in one loop',
     body: 'Engineering questions rarely live in one place: the numbers are in a database, the reasoning is in a document. Giving one agent both a Text-to-SQL tool and a citation-grounded retrieval tool, with multi-hop reasoning to combine them, answers questions neither could alone.',
   },
 ];
 
 const OUTCOMES = [
-  { metric: 'Knowledge retrieval', before: 'Manual folder search', after: 'Citation-grounded AI chat' },
-  { metric: 'Data questions', before: 'Ad hoc spreadsheet digging', after: 'Text-to-SQL agent across databases and documents' },
-  { metric: 'Procurement tracking', before: 'Spreadsheets + email', after: 'Unified PO system with AI extraction' },
-  { metric: 'Invoice processing', before: 'Manual data entry', after: 'AI extraction in < 30 seconds' },
-  { metric: 'Bid evaluation', before: 'Multiple spreadsheets', after: 'Unified comparison with leveling assist' },
-  { metric: 'Technical reports', before: 'Manual DBM rewrites', after: 'AI rewriting + Report Studio with DOCX/PDF export' },
-  { metric: 'Field documentation', before: 'Paper forms', after: 'Digital with AI extraction' },
-  { metric: 'Project visibility', before: 'Siloed per person', after: 'Dashboard with real-time financial burn charts' },
-  { metric: 'Document storage', before: 'Email attachments', after: 'Hierarchical vault with search and access control' },
-  { metric: 'Engineering drawings', before: 'Static PDF/DXF', after: 'Queryable via LLM agent' },
+  { metric: 'Knowledge retrieval', before: 'Searching SharePoint and OneDrive folders', after: 'Citation-grounded AI chat', saved: '~20 min → <1 min per question' },
+  { metric: 'Data questions', before: 'Ad hoc Excel digging', after: 'Text-to-SQL agent across databases and documents', saved: 'Hours → minutes' },
+  { metric: 'Bid evaluation', before: 'Multiple Excel spreadsheets', after: 'Unified comparison with leveling assist', saved: '~2 days → <1 hr per package' },
+  { metric: 'Technical reports', before: 'Manual DBM rewrites in Word', after: 'AI rewriting + Report Studio with DOCX/PDF export', saved: '~2 days → ~2 hrs per first draft' },
+  { metric: 'Engineering drawings', before: 'Static PDF/DXF', after: 'Queryable via LLM agent', saved: '~3 hrs → <10 min per equipment list' },
+  { metric: 'Market intelligence', before: 'Ad hoc web searches and newsletters', after: 'Weekly briefings, opportunity pipeline and trend alerts', saved: '~6 hrs/week automated' },
+  { metric: 'Cost reporting', before: 'Consolidating spreadsheets by hand', after: 'Dashboard with real-time financial burn charts', saved: '~1 day → live' },
+  { metric: 'Invoice processing', before: 'Manual data entry', after: 'AI extraction in < 30 seconds', saved: '~10 min → <30 s per invoice' },
+  { metric: 'Procurement tracking', before: 'Excel + Outlook threads', after: 'Unified PO system with AI extraction', saved: 'One source of truth' },
+  { metric: 'Field documentation', before: 'Paper forms', after: 'Digital with AI extraction', saved: 'No re-keying' },
+  { metric: 'Document storage', before: 'Email attachments', after: 'Hierarchical vault with search and access control', saved: 'One searchable vault' },
 ];
 
 const ADR = [
@@ -92,6 +108,14 @@ const ADR = [
     a: 'The documents are small enough that asyncio.gather() within a single request lifecycle provides sufficient concurrency. A task queue adds operational complexity — Redis, worker processes, monitoring — without meaningful benefit at current scale. Explicit decision to revisit as volume grows.',
   },
   {
+    q: 'Then why does the intelligence module use a job queue?',
+    a: 'Its work is different: scheduled research runs, briefings and weekly trend reports that take minutes, must survive restarts and must stop when a monthly AI budget is spent. A small job table in the existing PostgreSQL database, read by one worker process, gives retries, scheduling and a cost ledger without adding Redis or a second datastore.',
+  },
+  {
+    q: 'Why no vector database for the research assistant?',
+    a: 'The module will live inside a larger application whose database it does not own, so adding pgvector or a separate vector store was off the table. Embeddings are stored as plain float arrays and scored in code over a pre-filtered pool, combined with PostgreSQL full-text search. At this data volume, hybrid ranking in code is fast enough and keeps deployment simple.',
+  },
+  {
     q: 'Why Microsoft SSO with two levels of RBAC?',
     a: 'The firm already lives in Microsoft 365, so Azure AD sign-in removes a second set of credentials. Feature-level RBAC controls which modules a person can use; document-level RBAC controls which files they can see. Engineering and commercial documents have different audiences, so one layer was not enough.',
   },
@@ -101,7 +125,7 @@ export default function EntrekPage() {
   return (
     <>
       <Nav />
-      <main className="pt-20 pb-24">
+      <main id="main" className="pt-20 pb-24">
         <div className="max-w-4xl mx-auto px-6">
           {/* Back nav */}
           <FadeIn direction="none">
@@ -127,16 +151,16 @@ export default function EntrekPage() {
               ))}
             </div>
 
-            <h1 className="text-4xl font-semibold tracking-tight text-[var(--text-primary)] mb-4">
+            <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[var(--text-primary)] mb-4">
               Entrek Engineering
               <br />
               Operations & AI Platform
             </h1>
             <p className="text-lg text-[var(--text-secondary)] leading-relaxed max-w-2xl">
               AI-integrated operations and knowledge platform for a Calgary oil and gas EPCM firm —
-              enterprise RAG with Text-to-SQL, P&ID copilot, automated engineering reports,
-              procurement and bid automation, and a full-stack operations portal. Built from an
-              empty repository and deployed on AWS. Ongoing.
+              enterprise RAG with Text-to-SQL, P&amp;ID copilot, automated engineering reports,
+              procurement and bid automation, industry intelligence, and a full-stack operations
+              portal. Built from an empty repository and deployed on AWS. Ongoing.
             </p>
           </FadeIn>
 
@@ -148,7 +172,7 @@ export default function EntrekPage() {
                   key={m.label}
                   className="p-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)]"
                 >
-                  <div className="text-xl font-semibold text-[var(--text-primary)] tracking-tight">
+                  <div className="text-lg font-semibold text-[var(--text-primary)] tracking-tight whitespace-nowrap">
                     {m.value}
                   </div>
                   <div className="text-xs text-[var(--text-tertiary)] mt-1 leading-tight">{m.label}</div>
@@ -174,10 +198,11 @@ export default function EntrekPage() {
             <div className="space-y-4 text-base text-[var(--text-secondary)] leading-relaxed">
               <p>
                 Entrek Engineering Ltd. is a Calgary-based oil and gas engineering and project
-                management firm. Prior to this system, their operations ran across spreadsheets,
-                email threads, and disconnected tools — managing projects, vendors, clients,
-                procurement, field tickets, invoices, and bid evaluations without a unified
-                platform.
+                management firm. Before this system, operations ran on Microsoft 365: Excel
+                workbooks, Outlook threads, and files spread across SharePoint and OneDrive.
+                Projects, vendors, clients, procurement, field tickets, invoices, and bid
+                evaluations were managed without a unified platform, and much of the work was
+                re-keying data from one document into another.
               </p>
               <p>
                 I&apos;m building their technical platform from zero — architecture, frontend,
@@ -188,8 +213,10 @@ export default function EntrekPage() {
                 The result so far: a production multi-module web platform on AWS with a
                 React/TypeScript frontend, FastAPI/Python backend, PostgreSQL database, Microsoft
                 SSO with role-based access control, an enterprise RAG knowledge base with
-                Text-to-SQL, an AI report-writing engine, and six integrated AI extraction
-                pipelines. It continues to grow as new workflows move onto it.
+                Text-to-SQL, an AI report-writing engine, an industry intelligence module, and six
+                integrated AI extraction pipelines. Tasks that took days, such as leveling a bid or
+                drafting a design basis memo, now take hours. It continues to grow as new
+                workflows move onto it.
               </p>
             </div>
           </FadeIn>
@@ -205,11 +232,11 @@ export default function EntrekPage() {
                 },
                 {
                   label: 'Backend',
-                  content: `Python 3.12 · FastAPI · SQLAlchemy 2.0 · Alembic · Pydantic\nPostgreSQL (AWS RDS) · JWT authentication\nMicrosoft SSO (Azure AD) · feature + document-level RBAC\nAWS S3 (file storage) · APScheduler (notifications)`,
+                  content: `Python 3.12 · FastAPI · SQLAlchemy 2.0 · Alembic · Pydantic\nPostgreSQL (AWS RDS) · JWT authentication\nMicrosoft SSO (Azure AD) · feature + document-level RBAC\nAWS S3 (file storage) · APScheduler (notifications)\nPostgreSQL job queue + worker (intelligence module)`,
                 },
                 {
                   label: 'AI & Document Processing',
-                  content: `OpenAI GPT-4 Vision · AsyncOpenAI · asyncio.gather()\nLangChain / LangGraph agents · Graph retrieval · LLM reranking\nText-to-SQL reasoning engine\nTesseract OCR · LibreOffice · ODA SDK (DXF/CAD)\npdfplumber · python-docx · pdf2image`,
+                  content: `OpenAI GPT-4 Vision · AsyncOpenAI · asyncio.gather()\nLangChain / LangGraph agents · Graph retrieval · LLM reranking\nText-to-SQL reasoning engine\nPerplexity Sonar (web research) · hybrid full-text + vector search\nTesseract OCR · LibreOffice · ODA SDK (DXF/CAD)\npdfplumber · python-docx · pdf2image`,
                 },
                 {
                   label: 'Infrastructure',
@@ -350,9 +377,36 @@ async def extract_document(file_path: str) -> dict:
             </div>
           </FadeIn>
 
+          {/* Industry Intelligence */}
+          <FadeIn delay={0.05}>
+            <SectionDivider number="08" title="Industry Intelligence Platform" />
+            <div className="space-y-3 text-base text-[var(--text-secondary)] leading-relaxed">
+              <p>
+                Business development used to mean someone searching the web and reading
+                newsletters between projects. The intelligence module watches a list of clients,
+                competitors, and projects on a schedule, using LLM web research and summaries of
+                industry videos, and turns what it finds into scored, de-duplicated findings
+                grouped by real-world event.
+              </p>
+              <p>
+                <span className="text-[var(--text-primary)]">On top of the findings:</span>{' '}
+                executive briefings, an opportunity pipeline with owners and next actions, weekly
+                trend detection against an eight-week baseline, an entity directory that links
+                every mention of a project, company, or person across sources, and an
+                &ldquo;Ask&rdquo; assistant that answers questions with hybrid full-text and vector
+                retrieval and cites every claim.
+              </p>
+              <p>
+                <span className="text-[var(--text-primary)]">Guardrails:</span> per-feature monthly
+                AI budgets with a usage ledger, citation checks in code, and rate limits, so the
+                cost and the accuracy stay predictable.
+              </p>
+            </div>
+          </FadeIn>
+
           {/* Infrastructure */}
           <FadeIn delay={0.05}>
-            <SectionDivider number="08" title="Security & Multi-Environment Infrastructure" />
+            <SectionDivider number="09" title="Security & Multi-Environment Infrastructure" />
             <p className="text-base text-[var(--text-secondary)] leading-relaxed mb-4">
               Authentication runs through Microsoft SSO (Azure AD), with granular feature-level
               and document-level role-based access control layered on top.
@@ -368,7 +422,7 @@ async def extract_document(file_path: str) -> dict:
 
           {/* ADR */}
           <FadeIn delay={0.05}>
-            <SectionDivider number="09" title="Architecture Decision Record" />
+            <SectionDivider number="10" title="Architecture Decision Record" />
             <div className="space-y-4">
               {ADR.map((item, i) => (
                 <div
@@ -384,32 +438,38 @@ async def extract_document(file_path: str) -> dict:
 
           {/* Outcomes */}
           <FadeIn delay={0.05}>
-            <SectionDivider number="10" title="Before & After" />
+            <SectionDivider number="11" title="Before & After" />
             <div className="overflow-x-auto">
               <table className="w-full text-sm border-collapse">
                 <thead>
                   <tr className="border-b border-[var(--border-subtle)]">
                     <th className="text-left py-3 pr-6 text-xs uppercase tracking-wide text-[var(--text-tertiary)] font-normal">Area</th>
                     <th className="text-left py-3 pr-6 text-xs uppercase tracking-wide text-[var(--text-tertiary)] font-normal">Before</th>
-                    <th className="text-left py-3 text-xs uppercase tracking-wide text-[var(--text-tertiary)] font-normal">After</th>
+                    <th className="text-left py-3 pr-6 text-xs uppercase tracking-wide text-[var(--text-tertiary)] font-normal">After</th>
+                    <th className="text-left py-3 text-xs uppercase tracking-wide text-[var(--text-tertiary)] font-normal">Time</th>
                   </tr>
                 </thead>
                 <tbody>
                   {OUTCOMES.map((row) => (
-                    <tr key={row.metric} className="border-b border-[var(--border-subtle)]">
+                    <tr key={row.metric} className="border-b border-[var(--border-subtle)] align-top">
                       <td className="py-3 pr-6 text-[var(--text-primary)] font-medium whitespace-nowrap">{row.metric}</td>
-                      <td className="py-3 pr-6 text-[var(--text-tertiary)]">{row.before}</td>
-                      <td className="py-3 text-[var(--text-secondary)]">{row.after}</td>
+                      <td className="py-3 pr-6 text-[var(--text-tertiary)] min-w-[10rem]">{row.before}</td>
+                      <td className="py-3 pr-6 text-[var(--text-secondary)] min-w-[12rem]">{row.after}</td>
+                      <td className="py-3 text-[var(--text-primary)] font-medium min-w-[9rem]">{row.saved}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
+            <p className="text-xs text-[var(--text-tertiary)] mt-3">
+              Time figures are estimates from typical task durations before and after each
+              workflow moved onto the platform.
+            </p>
           </FadeIn>
 
           {/* Learnings */}
           <FadeIn delay={0.05}>
-            <SectionDivider number="11" title="Engineering Learnings" />
+            <SectionDivider number="12" title="Engineering Learnings" />
             <div className="grid md:grid-cols-2 gap-4">
               {LEARNINGS.map((item, i) => (
                 <div
@@ -463,7 +523,7 @@ async def extract_document(file_path: str) -> dict:
                 {[
                   'React 19', 'TypeScript', 'Vite', 'Tailwind CSS', 'Zustand', 'TanStack Query',
                   'Python 3.12', 'FastAPI', 'SQLAlchemy 2.0', 'Alembic', 'Pydantic',
-                  'OpenAI GPT-4 Vision', 'LangChain', 'LangGraph', 'Graph Retrieval', 'Text-to-SQL',
+                  'OpenAI GPT-4 Vision', 'Perplexity Sonar', 'LangChain', 'LangGraph', 'Graph Retrieval', 'Text-to-SQL', 'Hybrid Search',
                   'Tesseract OCR', 'ezdxf', 'Azure AD SSO', 'RBAC',
                   'PostgreSQL', 'AWS EC2', 'AWS RDS', 'AWS S3', 'Route 53',
                   'Docker', 'Nginx', 'TLS 1.3',
@@ -487,7 +547,7 @@ function SectionDivider({ number, title }: { number: string; title: string }) {
     <div className="flex items-center gap-3 mb-5 mt-14">
       <span className="font-mono text-sm text-[var(--text-tertiary)]">{number}</span>
       <div className="h-px w-8 bg-[var(--border-default)]" />
-      <h3 className="text-lg font-medium text-[var(--text-primary)]">{title}</h3>
+      <h2 className="text-lg font-medium text-[var(--text-primary)]">{title}</h2>
     </div>
   );
 }

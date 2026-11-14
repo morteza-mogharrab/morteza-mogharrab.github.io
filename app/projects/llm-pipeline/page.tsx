@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft, ExternalLink } from 'lucide-react';
 import { FadeIn } from '@/components/ui/FadeIn';
@@ -5,10 +6,19 @@ import { TechPill } from '@/components/ui/TechPill';
 import { Nav } from '@/components/layout/Nav';
 import { Footer } from '@/components/layout/Footer';
 
-export const metadata = {
+export const metadata: Metadata = {
   title: 'LLM Document Intelligence — Morteza Mogharrab',
   description:
     'Case study: Production document extraction pipeline — 450+ records/minute, 98%+ accuracy, three switchable LLM backends.',
+  alternates: { canonical: '/projects/llm-pipeline' },
+  openGraph: {
+    title: 'LLM Document Intelligence — Morteza Mogharrab',
+    description:
+      'Case study: Production document extraction pipeline — 450+ records/minute, 98%+ accuracy, three switchable LLM backends.',
+    url: '/projects/llm-pipeline',
+    type: 'article',
+    images: ['/og-image.png'],
+  },
 };
 
 const METRICS = [
@@ -79,7 +89,7 @@ export default function LLMPipelinePage() {
   return (
     <>
       <Nav />
-      <main className="pt-20 pb-24">
+      <main id="main" className="pt-20 pb-24">
         <div className="max-w-4xl mx-auto px-6">
           {/* Back */}
           <FadeIn direction="none">
@@ -99,7 +109,7 @@ export default function LLMPipelinePage() {
               ))}
             </div>
 
-            <h1 className="text-4xl font-semibold tracking-tight text-[var(--text-primary)] mb-4">
+            <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[var(--text-primary)] mb-4">
               Multi-Model LLM Document Intelligence
             </h1>
             <p className="text-lg text-[var(--text-secondary)] leading-relaxed max-w-2xl mb-4">
@@ -344,7 +354,7 @@ function SectionDivider({ number, title }: { number: string; title: string }) {
     <div className="flex items-center gap-3 mb-5 mt-14">
       <span className="font-mono text-sm text-[var(--text-tertiary)]">{number}</span>
       <div className="h-px w-8 bg-[var(--border-default)]" />
-      <h3 className="text-lg font-medium text-[var(--text-primary)]">{title}</h3>
+      <h2 className="text-lg font-medium text-[var(--text-primary)]">{title}</h2>
     </div>
   );
 }

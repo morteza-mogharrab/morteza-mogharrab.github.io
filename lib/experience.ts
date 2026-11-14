@@ -1,3 +1,9 @@
+export interface Highlight {
+  /** Short bold label, e.g. "P&ID Intelligence Copilot". */
+  label: string;
+  text: string;
+}
+
 export interface ExperienceEntry {
   id: string;
   company: string;
@@ -6,7 +12,9 @@ export interface ExperienceEntry {
   location: string;
   period: string;
   isCurrent: boolean;
-  description: string[];
+  /** One-sentence framing shown above the highlights. */
+  summary: string;
+  highlights: Highlight[];
   tags: string[];
 }
 
@@ -19,6 +27,12 @@ export interface EducationEntry {
   award: string | null;
 }
 
+export interface CertificationEntry {
+  name: string;
+  issuer: string;
+  issued: string;
+}
+
 export const EXPERIENCE: ExperienceEntry[] = [
   {
     id: 'entrek',
@@ -28,19 +42,43 @@ export const EXPERIENCE: ExperienceEntry[] = [
     location: 'Calgary, Alberta',
     period: 'Apr 2026 – Present',
     isCurrent: true,
-    description: [
-      'Building the complete technical platform for a Calgary oil and gas engineering firm from an empty repository: AI tools that turn engineering documents, P&IDs, and vendor bids into searchable, structured, auditable data, deployed to production on AWS.',
-      'Enterprise AI Knowledge Base & Text-to-SQL: multi-modal ingestion pipeline (CAD, Excel, PPTX, PDF, Vision) with graph-based retrieval, LLM reranking, and citation-grounded chat. A Text-to-SQL reasoning engine lets agents query relational databases and unstructured documents together via multi-hop reasoning.',
-      'P&ID Intelligence Copilot: deterministic DXF parsing and topology mapping combined with LLM agents to automate equipment extraction and complex process safety audits.',
-      'Automated Engineering Reports (DBM): AI-driven Design Basis Memorandum rewriting engine plus an interactive Report Studio to generate, revise, and export (DOCX/PDF) technical reports.',
-      'Procurement & Bid Automation: AI engines that parse unstructured vendor proposals, extract technical and commercial data, and automate bid-spread leveling, comparison, and validation.',
-      'Full-Stack Operations Platform: secure, end-to-end system tracking project budgets, cost codes, field tickets, purchase orders, and invoices, with real-time financial burn charts and an extensive React/TypeScript component library.',
-      'Security & Cloud: Microsoft SSO (Azure AD) with feature-level and document-level RBAC; scalable AWS deployment on Docker, EC2, RDS, and S3 with fully separated staging and production environments.',
+    summary:
+      "Building the firm's AI-integrated engineering and operations platform from scratch, replacing file- and spreadsheet-based Microsoft 365 workflows with one cloud-deployed portal.",
+    highlights: [
+      {
+        label: 'Enterprise AI Knowledge Base & Text-to-SQL',
+        text: 'Multi-modal ingestion (CAD, Excel, PPTX, PDF, Vision) with graph-based retrieval, LLM reranking and cited chat, plus a Text-to-SQL engine for multi-hop reasoning across relational and unstructured data. Cut document look-up from ~20 minutes to under 1 minute per question.',
+      },
+      {
+        label: 'Industry Intelligence Platform',
+        text: 'Monitors clients, competitors and projects via LLM web research and video summaries; delivers de-duplicated findings, executive briefings, an opportunity pipeline, trend detection, an entity directory and a RAG assistant with hybrid full-text/vector search. Replaces ~6 hours/week of manual market monitoring.',
+      },
+      {
+        label: 'P&ID Intelligence Copilot',
+        text: 'Deterministic DXF parsing and topology mapping combined with LLM agents to automate equipment extraction and process safety audits, reducing equipment-list extraction from ~3 hours to under 10 minutes per drawing.',
+      },
+      {
+        label: 'Automated Engineering Reports (DBM)',
+        text: 'AI rewriting engine for Design Basis Memoranda plus an interactive Report Studio to generate, revise and export (DOCX/PDF) technical reports; first drafts in ~2 hours instead of ~2 days.',
+      },
+      {
+        label: 'Procurement & Bid Automation',
+        text: 'Parses unstructured vendor proposals, extracts technical and commercial data, and automates bid-spread leveling, comparison and validation, cutting bid leveling from ~2 days of Excel work to under 1 hour per package.',
+      },
+      {
+        label: 'Operations Platform',
+        text: 'Tracks budgets, cost codes, field tickets, purchase orders, invoices and meeting minutes with real-time burn charts, replacing a day of spreadsheet consolidation with live dashboards.',
+      },
+      {
+        label: 'Security & Cloud',
+        text: 'Microsoft SSO (Azure AD) with feature- and document-level RBAC; AWS deployment on Docker, EC2, RDS and S3 with separated staging and production environments.',
+      },
     ],
     tags: [
       'Python',
       'FastAPI',
       'PostgreSQL',
+      'SQLAlchemy',
       'React',
       'TypeScript',
       'RAG',
@@ -58,11 +96,20 @@ export const EXPERIENCE: ExperienceEntry[] = [
     location: 'Edmonton, Alberta',
     period: 'Sep 2025 – Apr 2026',
     isCurrent: false,
-    description: [
-      "Applied R&D period building domain-specific AI systems for Alberta's industrial sector.",
-      'AER Compliance Agent: LangChain agentic system orchestrating 7 tools (ChromaDB RAG, equipment DB, email, calendar, maintenance logging) to run autonomous compliance audits. Cut audit cycles from 2 hours to 30 seconds.',
-      'LLM Document Intelligence Pipeline: hybrid inference engine processing 1,000+ structured records concurrently across OpenAI, Anthropic, and local Ollama. 450+ records/minute with thread-safe rate limiting.',
-      'Marketing Automation: n8n pipeline integrating Gemini and GPT-4 Vision, producing 200+ assets/day at a 97.5% cost reduction vs. manual production.',
+    summary: "Applied R&D period building domain-specific AI systems for Alberta's industrial sector.",
+    highlights: [
+      {
+        label: 'AER Compliance Agent',
+        text: 'LangChain agentic system orchestrating 7 tools (ChromaDB RAG, equipment DB, email, calendar, maintenance logging) to run autonomous compliance audits. Cut audit cycles from 2 hours to 30 seconds.',
+      },
+      {
+        label: 'LLM Document Intelligence Pipeline',
+        text: 'Hybrid inference engine processing 1,000+ structured records concurrently across OpenAI, Anthropic and local Ollama at 450+ records/minute with thread-safe rate limiting.',
+      },
+      {
+        label: 'Marketing Automation',
+        text: 'n8n pipeline integrating Gemini and GPT-4 Vision, producing 200+ assets/day at a 97.5% cost reduction versus manual production.',
+      },
     ],
     tags: ['Agentic AI', 'LangChain', 'RAG', 'Python', 'ChromaDB', 'n8n'],
   },
@@ -74,13 +121,29 @@ export const EXPERIENCE: ExperienceEntry[] = [
     location: 'Edmonton, Alberta',
     period: 'May 2024 – Aug 2025',
     isCurrent: false,
-    description: [
-      'Worked across the full stack of a core social platform: microservice architecture, frontend, mobile, data layer, and operations.',
-      'Helped scale the platform to 1,000+ daily active users through microservice architecture and full-stack engineering.',
-      'Built a real-time analytics dashboard aggregating 15+ data sources → 300% improvement in analytics.',
-      'Automated JWT auth + RBAC user governance → 60% reduction in administrative processing time.',
-      'Architected 50+ reusable React Native/TypeScript components for iOS, Android, and web → 40% faster development cycles.',
-      'Mentored 3 interns and authored 20+ technical SOPs → 40% faster developer onboarding.',
+    summary:
+      'Responsible for the entire platform: microservice architecture, frontend, mobile, data layer and operations.',
+    highlights: [
+      {
+        label: 'Scale',
+        text: 'Grew the platform to 1,000+ daily active users via microservices and full-stack ownership.',
+      },
+      {
+        label: 'Analytics Dashboard',
+        text: 'Real-time view of 15+ data sources, a 300% increase in platform intelligence.',
+      },
+      {
+        label: 'Auth & Governance',
+        text: 'Automated JWT auth and RBAC, cutting admin processing time by 60%.',
+      },
+      {
+        label: 'Component Library',
+        text: '50+ React Native/TypeScript components for iOS, Android and web; 40% faster development.',
+      },
+      {
+        label: 'Mentorship',
+        text: 'Mentored 3 interns and wrote 20+ SOPs; 40% faster onboarding.',
+      },
     ],
     tags: ['Spring Boot', 'React', 'React Native', 'TypeScript', 'PostgreSQL', 'GraphQL', 'Docker'],
   },
@@ -95,5 +158,13 @@ export const EDUCATION: EducationEntry[] = [
     period: 'Sep 2023 – Apr 2025',
     gpa: '4.0 / 4.0',
     award: "Graduate Course-based Master's Community Engagement Award · Mar 2025",
+  },
+];
+
+export const CERTIFICATIONS: CertificationEntry[] = [
+  {
+    name: 'Mitacs Innovation Leader',
+    issuer: 'Mitacs',
+    issued: 'Nov 2026',
   },
 ];

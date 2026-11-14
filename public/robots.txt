@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://morteza-mogharrab.github.io/sitemap.xml

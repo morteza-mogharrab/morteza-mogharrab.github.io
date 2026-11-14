@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
 import { useLenis } from '@/components/layout/SmoothScroll';
 
@@ -19,11 +20,17 @@ export function Nav() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const lenis = useLenis();
+  const router = useRouter();
 
   // Scroll listener for blur effect
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 10);
+      // Back in the hero: no section is active.
+      const first = document.getElementById(SECTIONS[0]);
+      if (first && window.scrollY + window.innerHeight * 0.4 < first.offsetTop) {
+        setActiveSection('');
+      }
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
@@ -52,9 +59,16 @@ export function Nav() {
   const handleNavClick = useCallback(
     (href: string) => {
       setMobileOpen(false);
+      // Release the menu's scroll lock now; its effect cleanup runs after this.
+      lenis?.start();
+      document.body.style.overflow = '';
       const id = href.replace('#', '');
       const el = document.getElementById(id);
-      if (!el) return;
+      if (!el) {
+        // On a case-study page: go to the section on the home page.
+        router.push(`/${href}`);
+        return;
+      }
       if (lenis) {
         // -56 accounts for the fixed header height so the heading
         // doesn't land hidden behind it.
@@ -63,8 +77,25 @@ export function Nav() {
         el.scrollIntoView({ behavior: 'smooth' });
       }
     },
-    [lenis]
+    [lenis, router]
   );
+
+  // Mobile menu: close on Escape and stop the page scrolling underneath.
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileOpen(false);
+    };
+    document.addEventListener('keydown', onKey);
+    lenis?.stop();
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      lenis?.start();
+      document.body.style.overflow = prev;
+    };
+  }, [mobileOpen, lenis]);
 
   return (
     <>
@@ -85,12 +116,14 @@ export function Nav() {
           </Link>
 
           {/* Desktop nav */}
-          <nav className="hidden md:flex items-center gap-6">
+          <nav aria-label="Main" className="hidden md:flex items-center gap-6">
             {NAV_LINKS.map(({ label, href }) => {
               const isActive = activeSection === href.replace('#', '');
               return (
                 <button
                   key={label}
+                  type="button"
+                  aria-current={isActive ? 'true' : undefined}
                   onClick={() => handleNavClick(href)}
                   className={`relative py-1 text-sm transition-colors duration-150 cursor-pointer ${
                     isActive
@@ -100,6 +133,7 @@ export function Nav() {
                 >
                   {label}
                   <span
+                    aria-hidden="true"
                     className={`absolute -bottom-0.5 left-0 right-0 h-px bg-[var(--accent)] origin-left transition-transform duration-200 ${
                       isActive ? 'scale-x-100' : 'scale-x-0'
                     }`}
@@ -108,7 +142,7 @@ export function Nav() {
               );
             })}
             <a
-              href="/Resume_Morteza_Mogharrab.pdf"
+              href="/Morteza_Mogharrab_Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
               className="text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors duration-150"
@@ -120,8 +154,11 @@ export function Nav() {
           {/* Mobile hamburger */}
           <button
             className="md:hidden text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+            type="button"
             onClick={() => setMobileOpen((v) => !v)}
-            aria-label="Toggle menu"
+            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-menu"
           >
             {mobileOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
@@ -130,11 +167,12 @@ export function Nav() {
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div className="fixed inset-0 z-40 pt-14 bg-[var(--bg-primary)]">
-          <nav className="flex flex-col p-6 gap-1">
+        <div id="mobile-menu" className="fixed inset-0 z-40 pt-14 bg-[var(--bg-primary)]">
+          <nav aria-label="Main" className="flex flex-col p-6 gap-1">
             {NAV_LINKS.map(({ label, href }) => (
               <button
                 key={label}
+                type="button"
                 onClick={() => handleNavClick(href)}
                 className="text-left py-3 text-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors duration-150 border-b border-[var(--border-subtle)]"
               >
@@ -142,7 +180,7 @@ export function Nav() {
               </button>
             ))}
             <a
-              href="/Resume_Morteza_Mogharrab.pdf"
+              href="/Morteza_Mogharrab_Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
               className="py-3 text-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors duration-150"

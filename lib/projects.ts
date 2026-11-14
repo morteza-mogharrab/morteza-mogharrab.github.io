@@ -27,12 +27,12 @@ export const PROJECTS: ProjectsData = {
       badge: 'Flagship · Enterprise · Confidential',
       title: 'Entrek Engineering Operations & AI Platform',
       description:
-        'End-to-end operations and knowledge platform for a Calgary oil and gas EPCM firm — enterprise RAG knowledge base with Text-to-SQL, P&ID copilot, automated engineering reports, procurement and bid-spread automation, and a full-stack operations portal. Deployed on AWS with Microsoft SSO and role-based access control.',
+        'AI-integrated operations and knowledge platform for a Calgary oil and gas EPCM firm, built from scratch to replace spreadsheet- and email-based Microsoft 365 workflows. Enterprise RAG with Text-to-SQL, a P&ID copilot, automated engineering reports, bid-spread automation, an industry intelligence module and a full operations portal, deployed on AWS with Microsoft SSO and role-based access control.',
       metrics: [
-        { value: '16', label: 'Feature modules' },
-        { value: '6', label: 'AI extraction pipelines' },
-        { value: '2', label: 'Isolated environments' },
-        { value: 'SSO + RBAC', label: 'Azure AD, feature & document level' },
+        { value: '17', label: 'Feature modules' },
+        { value: '2 days → <1 hr', label: 'Bid leveling per package' },
+        { value: '3 hrs → <10 min', label: 'P&ID equipment lists' },
+        { value: '~6 hrs/week', label: 'Market monitoring automated' },
       ],
       tags: [
         'React',

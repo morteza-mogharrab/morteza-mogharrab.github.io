@@ -4,10 +4,10 @@ import Link from 'next/link';
 import { useLenis } from '@/components/layout/SmoothScroll';
 
 const METRICS = [
+  { value: '2 days → 1 hr', label: 'Bid leveling at Entrek' },
+  { value: '240×', label: 'Audit speed-up via AI agent' },
   { value: '1,000+', label: 'Daily active users scaled' },
   { value: '4.0 / 4.0', label: 'MSc GPA · Univ. of Alberta' },
-  { value: '240×', label: 'Audit speed-up via AI agent' },
-  { value: '450+', label: 'Records/min LLM pipeline' },
 ];
 
 const fadeUp = {
@@ -67,8 +67,9 @@ export function Hero() {
           className="text-lg md:text-xl text-[var(--text-secondary)] max-w-xl leading-relaxed mb-10"
         >
           I build AI systems that turn messy operational work into production software for
-          Alberta&apos;s industrial sector — from RAG knowledge bases and P&amp;ID copilots for
-          an engineering firm, to agents that complete compliance audits in under 30 seconds.
+          Alberta&apos;s industrial sector — from an engineering firm&apos;s platform that turns
+          days of bid leveling and report drafting into hours, to agents that complete
+          compliance audits in under 30 seconds.
         </motion.p>
 
         {/* CTAs */}
@@ -105,6 +106,14 @@ export function Hero() {
             LinkedIn ↗
           </a>
           <a
+            href="/Morteza_Mogharrab_Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 border border-[var(--border-default)] text-[var(--text-secondary)] text-sm font-medium rounded-lg hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] transition-all duration-200"
+          >
+            Resume (PDF)
+          </a>
+          <a
             href="https://github.com/morteza-mogharrab"
             target="_blank"
             rel="noopener noreferrer"
@@ -124,10 +133,10 @@ export function Hero() {
         >
           {METRICS.map((m) => (
             <div
-              key={m.value}
+              key={m.label}
               className="p-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)]"
             >
-              <div className="text-2xl font-semibold text-[var(--text-primary)] tracking-tight">
+              <div className="text-xl sm:text-2xl font-semibold text-[var(--text-primary)] tracking-tight whitespace-nowrap">
                 {m.value}
               </div>
               <div className="text-xs text-[var(--text-tertiary)] mt-1 leading-tight">

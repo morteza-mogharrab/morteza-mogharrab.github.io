@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import { FadeIn } from '@/components/ui/FadeIn';
@@ -5,10 +6,19 @@ import { TechPill } from '@/components/ui/TechPill';
 import { Nav } from '@/components/layout/Nav';
 import { Footer } from '@/components/layout/Footer';
 
-export const metadata = {
+export const metadata: Metadata = {
   title: 'Piko Digital Platform — Morteza Mogharrab',
   description:
     'Case study: Admin dashboard and cross-platform mobile app work on a platform scaled to 1,000+ daily active users.',
+  alternates: { canonical: '/projects/piko' },
+  openGraph: {
+    title: 'Piko Digital Platform — Morteza Mogharrab',
+    description:
+      'Case study: Admin dashboard and cross-platform mobile app work on a platform scaled to 1,000+ daily active users.',
+    url: '/projects/piko',
+    type: 'article',
+    images: ['/og-image.png'],
+  },
 };
 
 const METRICS = [
@@ -33,7 +43,7 @@ export default function PikoPage() {
   return (
     <>
       <Nav />
-      <main className="pt-20 pb-24">
+      <main id="main" className="pt-20 pb-24">
         <div className="max-w-4xl mx-auto px-6">
           {/* Back */}
           <FadeIn direction="none">
@@ -56,7 +66,7 @@ export default function PikoPage() {
               ))}
             </div>
 
-            <h1 className="text-4xl font-semibold tracking-tight text-[var(--text-primary)] mb-4">
+            <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[var(--text-primary)] mb-4">
               Piko Digital Platform
             </h1>
             <p className="text-lg text-[var(--text-secondary)] leading-relaxed max-w-2xl">

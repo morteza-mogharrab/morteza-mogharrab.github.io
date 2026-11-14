@@ -49,16 +49,16 @@ export function ProjectCardFlagship({ project }: { project: Project }) {
         </div>
 
         {/* Metrics strip */}
-        <div className="border-t border-[var(--border-subtle)] px-6 py-4 flex flex-wrap gap-6">
-          {project.metrics.map((metric, i) => (
-            <div key={i} className="flex items-baseline gap-2">
-              <span className="text-sm font-semibold text-[var(--text-primary)]">
+        <dl className="border-t border-[var(--border-subtle)] px-6 py-4 grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-3">
+          {project.metrics.map((metric) => (
+            <div key={metric.label} className="flex flex-col-reverse">
+              <dt className="text-xs text-[var(--text-tertiary)] leading-tight mt-0.5">{metric.label}</dt>
+              <dd className="text-sm font-semibold text-[var(--text-primary)] whitespace-nowrap">
                 {metric.value}
-              </span>
-              <span className="text-xs text-[var(--text-tertiary)]">{metric.label}</span>
+              </dd>
             </div>
           ))}
-        </div>
+        </dl>
       </div>
     </Link>
   );
