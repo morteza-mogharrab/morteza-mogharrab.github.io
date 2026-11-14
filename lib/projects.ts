@@ -1,106 +1,117 @@
-export interface ProjectMetric {
+export interface Outcome {
   value: string;
   label: string;
+  /** True when the figure is an estimate rather than a measurement. */
+  estimate?: boolean;
 }
+
+export type ProjectStatus = 'in-service' | 'in-development' | 'completed' | 'open-source';
 
 export interface Project {
   id: string;
-  badge: string;
   title: string;
-  description: string;
-  metrics: ProjectMetric[];
+  /** What kind of system it is, in plain words. */
+  kind: string;
+  context: string;
+  period: string;
+  role: string;
+  status: ProjectStatus;
+  summary: string;
+  outcomes: Outcome[];
   tags: string[];
   href: string;
-  githubUrl: string | null;
-  isConfidential: boolean;
+  repo: string | null;
+  confidential: boolean;
 }
 
-export interface ProjectsData {
-  flagship: Project[];
-  openSource: Project[];
-}
-
-export const PROJECTS: ProjectsData = {
-  flagship: [
-    {
-      id: 'entrek',
-      badge: 'Flagship · Enterprise · Confidential',
-      title: 'Entrek Engineering Operations & AI Platform',
-      description:
-        'AI-integrated operations and knowledge platform for a Calgary oil and gas EPCM firm, built from scratch to replace spreadsheet- and email-based Microsoft 365 workflows. Enterprise RAG with Text-to-SQL, a P&ID copilot, automated engineering reports, bid-spread automation, an industry intelligence module and a full operations portal, deployed on AWS with Microsoft SSO and role-based access control.',
-      metrics: [
-        { value: '17', label: 'Feature modules' },
-        { value: '2 days → <1 hr', label: 'Bid leveling per package' },
-        { value: '3 hrs → <10 min', label: 'P&ID equipment lists' },
-        { value: '~6 hrs/week', label: 'Market monitoring automated' },
-      ],
-      tags: [
-        'React',
-        'TypeScript',
-        'FastAPI',
-        'PostgreSQL',
-        'AWS',
-        'Docker',
-        'RAG',
-        'LLM Agents',
-        'Text-to-SQL',
-      ],
-      href: '/projects/entrek',
-      githubUrl: null,
-      isConfidential: true,
-    },
-    {
-      id: 'piko',
-      badge: 'Enterprise Platform · Mobile · Cross-Platform',
-      title: 'Piko Digital Platform',
-      description:
-        'Full-stack work on a social platform scaled to 1,000+ daily active users — microservices, an analytics dashboard unifying 15+ data sources, JWT + RBAC admin tooling, and a 50+ component React Native library shared across iOS, Android, and web.',
-      metrics: [
-        { value: '1,000+', label: 'Daily active users' },
-        { value: '300%', label: 'Analytics improvement' },
-        { value: '60%', label: 'Admin time saved' },
-        { value: '3', label: 'Platforms (iOS · Android · Web)' },
-      ],
-      tags: ['React Native', 'TypeScript', 'Spring Boot', 'PostgreSQL', 'GraphQL', 'Docker'],
-      href: '/projects/piko',
-      githubUrl: null,
-      isConfidential: true,
-    },
-  ],
-  openSource: [
-    {
-      id: 'aer',
-      badge: 'Agentic AI · Open Source · Industrial',
-      title: 'AER Industrial Compliance Agent',
-      description:
-        'LangChain agent autonomously auditing Alberta Energy Regulator compliance — 7-tool orchestration with RAG over AER directives. Cuts 2-hour manual audits to under 30 seconds.',
-      metrics: [
-        { value: '240×', label: 'Faster than manual' },
-        { value: '7', label: 'Orchestrated tools' },
-        { value: '<30s', label: 'Full audit time' },
-        { value: '2,653', label: 'RAG chunks' },
-      ],
-      tags: ['Python', 'LangChain', 'GPT-4o', 'ChromaDB', 'RAG', 'Pydantic'],
-      href: '/projects/aer-agent',
-      githubUrl: 'https://github.com/morteza-mogharrab/aer-compliance-agent',
-      isConfidential: false,
-    },
-    {
-      id: 'llm',
-      badge: 'AI Engineering · Open Source · Production',
-      title: 'Multi-Model LLM Document Intelligence',
-      description:
-        'Production document extraction pipeline — 450+ records/minute, 98%+ accuracy, three switchable LLM backends (OpenAI, Anthropic, Ollama) with zero code changes.',
-      metrics: [
-        { value: '450+', label: 'Records / minute' },
-        { value: '98%+', label: 'Extraction accuracy' },
-        { value: '3', label: 'LLM backends' },
-        { value: '$0–$0.50', label: 'Per 1K records' },
-      ],
-      tags: ['Python', 'OpenAI', 'Anthropic', 'Ollama', 'ThreadPoolExecutor', 'Pydantic'],
-      href: '/projects/llm-pipeline',
-      githubUrl: 'https://github.com/morteza-mogharrab/llm-document-intelligence',
-      isConfidential: false,
-    },
-  ],
+export const STATUS_LABEL: Record<ProjectStatus, string> = {
+  'in-service': 'In service, ongoing',
+  'in-development': 'In development',
+  completed: 'Completed',
+  'open-source': 'Open source',
 };
+
+export const FEATURED: Project = {
+  id: 'entrek',
+  title: 'Entrek Engineering operations and AI platform',
+  kind: 'Enterprise platform',
+  context: 'Entrek Engineering Ltd., Calgary',
+  period: 'Apr 2026 – present',
+  role: 'Engineer responsible end to end: architecture, frontend, backend, AI, infrastructure',
+  status: 'in-service',
+  summary:
+    "An oil and gas EPCM firm ran its operations on Microsoft 365 files, spreadsheets and email. I'm building the platform that replaces them, from an empty repository: AI extraction for scanned documents and vendor bids, a knowledge base with cited answers and Text-to-SQL, a P&ID copilot, automated design basis reports, industry intelligence, and the operations portal around them, deployed on AWS behind Microsoft SSO.",
+  outcomes: [
+    { value: '2 days → <1 hr', label: 'Bid leveling per package', estimate: true },
+    { value: '~2 days → ~2 hrs', label: 'First draft of a design basis memo', estimate: true },
+    { value: '~3 hrs → <10 min', label: 'Equipment list from a P&ID', estimate: true },
+    { value: '17', label: 'Modules on one platform' },
+  ],
+  tags: ['React', 'TypeScript', 'FastAPI', 'PostgreSQL', 'RAG', 'Text-to-SQL', 'LLM agents', 'AWS', 'Azure AD'],
+  href: '/projects/entrek',
+  repo: null,
+  confidential: true,
+};
+
+export const PROJECTS: Project[] = [
+  {
+    id: 'aer',
+    title: 'AER compliance agent',
+    kind: 'Agentic AI',
+    context: 'Independent project',
+    period: '2025 – 2026',
+    role: 'Sole developer',
+    status: 'open-source',
+    summary:
+      'A LangChain agent that runs an Alberta Energy Regulator calibration audit from one plain-English instruction: it searches the directives, checks equipment records, emails the report, schedules the follow-up and logs maintenance, using seven tools.',
+    outcomes: [
+      { value: '2 hrs → <30 s', label: 'Audit on the sample facility', estimate: true },
+      { value: '7', label: 'Tools the agent chooses between' },
+    ],
+    tags: ['Python', 'LangChain', 'GPT-4o', 'ChromaDB', 'Pydantic'],
+    href: '/projects/aer-agent',
+    repo: 'https://github.com/morteza-mogharrab/aer-compliance-agent',
+    confidential: false,
+  },
+  {
+    id: 'llm',
+    title: 'Multi-model document extraction pipeline',
+    kind: 'Document intelligence',
+    context: 'Independent project',
+    period: '2025 – 2026',
+    role: 'Sole developer',
+    status: 'open-source',
+    summary:
+      'A batch extraction pipeline that processes structured records concurrently through OpenAI, Anthropic or a local Ollama model, switched by configuration. A thread-safe rate limiter and four layers of output validation keep it within API limits and stop malformed results.',
+    outcomes: [
+      { value: '450+', label: 'Records per minute' },
+      { value: '98.1–99.5%', label: 'First-pass parse accuracy, by backend' },
+    ],
+    tags: ['Python', 'OpenAI', 'Anthropic', 'Ollama', 'Pydantic'],
+    href: '/projects/llm-pipeline',
+    repo: 'https://github.com/morteza-mogharrab/llm-document-intelligence',
+    confidential: false,
+  },
+  {
+    id: 'piko',
+    title: 'Piko Digital platform',
+    kind: 'Web and mobile platform',
+    context: 'Piko Digital Ltd., Edmonton',
+    period: 'May 2024 – Aug 2025',
+    role: 'Full-stack engineer on the core platform team',
+    status: 'completed',
+    summary:
+      'Admin and analytics platform plus a cross-platform React Native app for a social platform. I built the analytics dashboards, JWT and role-based access, moderation tooling and a shared component library for iOS, Android and web.',
+    outcomes: [
+      { value: '1,000+', label: 'Daily active users' },
+      { value: '60%', label: 'Less admin processing time' },
+    ],
+    tags: ['Spring Boot', 'React', 'React Native', 'PostgreSQL', 'GraphQL'],
+    href: '/projects/piko',
+    repo: null,
+    confidential: true,
+  },
+];
+
+/** Every case study, in the order used for "next project" links. */
+export const CASE_STUDIES = [FEATURED, ...PROJECTS];

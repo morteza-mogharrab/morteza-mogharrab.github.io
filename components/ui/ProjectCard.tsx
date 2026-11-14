@@ -1,140 +1,118 @@
 import Link from 'next/link';
-import { ArrowRight, ExternalLink, Lock } from 'lucide-react';
-import { TechPill } from './TechPill';
-import type { Project } from '@/lib/projects';
+import { STATUS_LABEL, type Outcome, type Project } from '@/lib/projects';
+import { Status } from './TitleBlock';
+import { TechList } from './TechPill';
 
-// ─── Flagship Card ────────────────────────────────────────────────────────────
+const TONE = {
+  'in-service': 'ok',
+  'in-development': 'warn',
+  completed: 'off',
+  'open-source': 'off',
+} as const;
 
-export function ProjectCardFlagship({ project }: { project: Project }) {
+export function Estimate() {
   return (
-    <Link href={project.href} className="group block">
-      <div className="rounded-xl border border-[var(--border-default)] bg-[var(--bg-secondary)] transition-colors duration-200 hover:bg-[var(--bg-hover)] hover:border-[var(--border-strong)] cursor-pointer overflow-hidden">
-        {/* Main content */}
-        <div className="p-6">
-          {/* Top row */}
-          <div className="flex items-start justify-between mb-4">
-            <span className="font-mono text-xs tracking-widest uppercase text-[var(--text-tertiary)] leading-tight pr-4">
-              {project.badge}
-            </span>
-            <div className="flex items-center gap-2.5 flex-shrink-0">
-              {project.isConfidential && (
-                <span className="hidden sm:flex items-center gap-1 text-xs text-[var(--text-muted)] font-mono">
-                  <Lock size={10} />
-                  Confidential
-                </span>
-              )}
-              <ArrowRight
-                size={16}
-                className="text-[var(--text-tertiary)] group-hover:text-[var(--text-primary)] transition-colors duration-200"
-              />
-            </div>
-          </div>
-
-          {/* Title */}
-          <h3 className="text-xl font-semibold text-[var(--text-primary)] tracking-tight mb-2">
-            {project.title}
-          </h3>
-
-          {/* Description */}
-          <p className="text-sm text-[var(--text-secondary)] leading-relaxed mb-4 max-w-2xl">
-            {project.description}
-          </p>
-
-          {/* Tags */}
-          <div className="flex flex-wrap gap-1.5">
-            {project.tags.map((tag) => (
-              <TechPill key={tag} label={tag} />
-            ))}
-          </div>
-        </div>
-
-        {/* Metrics strip */}
-        <dl className="border-t border-[var(--border-subtle)] px-6 py-4 grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-3">
-          {project.metrics.map((metric) => (
-            <div key={metric.label} className="flex flex-col-reverse">
-              <dt className="text-xs text-[var(--text-tertiary)] leading-tight mt-0.5">{metric.label}</dt>
-              <dd className="text-sm font-semibold text-[var(--text-primary)] whitespace-nowrap">
-                {metric.value}
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-    </Link>
+    <abbr title="Estimated, not measured" className="ml-1 text-[0.8125rem] font-normal text-warn no-underline">
+      est.
+    </abbr>
   );
 }
 
-// ─── Featured Card ────────────────────────────────────────────────────────────
-
-export function ProjectCardFeatured({ project }: { project: Project }) {
+function OutcomeTable({ outcomes, caption }: { outcomes: Outcome[]; caption: string }) {
   return (
-    <div className="group flex flex-col rounded-xl border border-[var(--border-default)] bg-[var(--bg-secondary)] transition-colors duration-200 hover:bg-[var(--bg-hover)] hover:border-[var(--border-strong)] overflow-hidden">
-      {/* Main content */}
-      <div className="p-6 flex-1">
-        {/* Top row */}
-        <div className="flex items-start justify-between mb-4">
-          <span className="font-mono text-xs tracking-widest uppercase text-[var(--text-tertiary)] leading-tight pr-4">
-            {project.badge}
-          </span>
-          <div className="flex items-center gap-2 flex-shrink-0">
-            {project.githubUrl && (
-              <a
-                href={project.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[var(--text-tertiary)] hover:text-[var(--text-primary)] transition-colors duration-200"
-                onClick={(e) => e.stopPropagation()}
-                aria-label="View on GitHub"
-              >
-                <ExternalLink size={14} />
-              </a>
-            )}
-            <Link
-              href={project.href}
-              className="text-[var(--text-tertiary)] group-hover:text-[var(--text-primary)] transition-colors duration-200"
-              aria-label={`View ${project.title} case study`}
-            >
-              <ArrowRight size={16} />
-            </Link>
-          </div>
+    <dl aria-label={caption} className="border-t border-ink">
+      {outcomes.map((o) => (
+        <div key={o.label} className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-4 border-b border-rule py-3">
+          <dt className="text-[0.9375rem] text-graphite">{o.label}</dt>
+          <dd className="type-heading text-right text-lg tabular whitespace-nowrap">
+            {o.value}
+            {o.estimate && <Estimate />}
+          </dd>
         </div>
+      ))}
+    </dl>
+  );
+}
 
-        {/* Title */}
-        <Link href={project.href}>
-          <h3 className="text-lg font-semibold text-[var(--text-primary)] tracking-tight mb-2 hover:text-[var(--accent)] transition-colors duration-200">
+export function ProjectMeta({ project }: { project: Project }) {
+  return (
+    <p className="flex flex-wrap items-baseline gap-x-5 gap-y-1 text-[0.9375rem] text-quiet">
+      <span>{project.kind}</span>
+      <span className="tabular">{project.period}</span>
+      <Status tone={TONE[project.status]}>{STATUS_LABEL[project.status]}</Status>
+    </p>
+  );
+}
+
+export function FeaturedProject({ project }: { project: Project }) {
+  return (
+    <article aria-labelledby={`${project.id}-title`} className="grid gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
+      <div>
+        <ProjectMeta project={project} />
+        <h3 id={`${project.id}-title`} className="type-heading mt-3 text-[1.75rem] sm:text-[2.25rem]">
+          <Link href={project.href} className="hover:underline hover:decoration-1 hover:underline-offset-4">
             {project.title}
-          </h3>
-        </Link>
-
-        {/* Description */}
-        <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
-          {project.description}
+          </Link>
+        </h3>
+        <p className="mt-4 max-w-prose text-graphite">{project.summary}</p>
+        <p className="mt-4 max-w-prose text-[0.9375rem] text-graphite">
+          <span className="text-ink">My role:</span> {project.role}.
+        </p>
+        <TechList items={project.tags} label={`${project.title} technologies`} className="mt-6" />
+        <div className="mt-8">
+          <Link href={project.href} className="btn btn-primary">
+            Read the case study
+          </Link>
+        </div>
+      </div>
+      <div>
+        <OutcomeTable outcomes={project.outcomes} caption={`${project.title} outcomes`} />
+        <p className="mt-3 text-[0.8125rem] leading-snug text-quiet">
+          <span className="text-warn">est.</span> Estimated from typical task durations before and
+          after each workflow moved onto the platform; not a controlled measurement.
         </p>
       </div>
+    </article>
+  );
+}
 
-      {/* Metrics 2×2 grid */}
-      <div className="px-6 pb-4 grid grid-cols-2 gap-2">
-        {project.metrics.slice(0, 4).map((metric, i) => (
-          <div
-            key={i}
-            className="p-2.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-tertiary)]"
-          >
-            <div className="text-sm font-semibold text-[var(--text-primary)] tracking-tight">
-              {metric.value}
-            </div>
-            <div className="text-xs text-[var(--text-tertiary)] mt-0.5 leading-tight">
-              {metric.label}
-            </div>
-          </div>
-        ))}
+export function ProjectRow({ project }: { project: Project }) {
+  return (
+    <article
+      aria-labelledby={`${project.id}-title`}
+      className="grid gap-6 border-t border-rule py-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16"
+    >
+      <div>
+        <ProjectMeta project={project} />
+        <h3 id={`${project.id}-title`} className="type-heading mt-2 text-[1.375rem] sm:text-2xl">
+          <Link href={project.href} className="hover:underline hover:decoration-1 hover:underline-offset-4">
+            {project.title}
+          </Link>
+        </h3>
+        <p className="mt-3 max-w-prose text-graphite">{project.summary}</p>
+        <TechList items={project.tags} label={`${project.title} technologies`} className="mt-5" />
       </div>
-
-      {/* Tech pills */}
-      <div className="px-6 pb-5 flex flex-wrap gap-1.5">
-        {project.tags.map((tag) => (
-          <TechPill key={tag} label={tag} />
-        ))}
+      <div className="flex flex-col justify-between gap-6">
+        <div>
+          <OutcomeTable outcomes={project.outcomes} caption={`${project.title} outcomes`} />
+          {project.outcomes.some((o) => o.estimate) && (
+            <p className="mt-2 text-[0.8125rem] text-quiet">
+              <span className="text-warn">est.</span> Manual baseline is an estimate.
+            </p>
+          )}
+        </div>
+        <p className="flex flex-wrap gap-x-5 gap-y-2 text-[0.9375rem]">
+          <Link href={project.href} className="link">
+            Case study
+          </Link>
+          {project.repo && (
+            <a href={project.repo} className="link" target="_blank" rel="noopener noreferrer">
+              Source on GitHub
+            </a>
+          )}
+          {project.confidential && <span className="text-quiet">Confidential, no source</span>}
+        </p>
       </div>
-    </div>
+    </article>
   );
 }

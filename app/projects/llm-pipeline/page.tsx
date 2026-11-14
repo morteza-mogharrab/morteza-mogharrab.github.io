@@ -1,227 +1,167 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import { ArrowLeft, ExternalLink } from 'lucide-react';
-import { FadeIn } from '@/components/ui/FadeIn';
-import { TechPill } from '@/components/ui/TechPill';
-import { Nav } from '@/components/layout/Nav';
-import { Footer } from '@/components/layout/Footer';
+import {
+  CaseLayout,
+  CaseSection,
+  CodeBlock,
+  DataTable,
+  Diagram,
+  Points,
+  Steps,
+} from '@/components/ui/CaseStudy';
+import { Status } from '@/components/ui/TitleBlock';
+import { Estimate } from '@/components/ui/ProjectCard';
+import { PROJECTS } from '@/lib/projects';
+
+const PROJECT = PROJECTS.find((p) => p.id === 'llm')!;
+const REPO = PROJECT.repo!;
+
+const DESCRIPTION =
+  'Case study: an open-source document extraction pipeline running 450+ records a minute across OpenAI, Anthropic or local Ollama models, with a thread-safe rate limiter and four layers of output validation.';
 
 export const metadata: Metadata = {
-  title: 'LLM Document Intelligence — Morteza Mogharrab',
-  description:
-    'Case study: Production document extraction pipeline — 450+ records/minute, 98%+ accuracy, three switchable LLM backends.',
+  title: 'Multi-model document extraction pipeline',
+  description: DESCRIPTION,
   alternates: { canonical: '/projects/llm-pipeline' },
   openGraph: {
-    title: 'LLM Document Intelligence — Morteza Mogharrab',
-    description:
-      'Case study: Production document extraction pipeline — 450+ records/minute, 98%+ accuracy, three switchable LLM backends.',
+    title: 'Multi-model document extraction pipeline — Morteza Mogharrab',
+    description: DESCRIPTION,
     url: '/projects/llm-pipeline',
     type: 'article',
     images: ['/og-image.png'],
   },
 };
 
-const METRICS = [
-  { value: '450+', label: 'Records / minute' },
-  { value: '98%+', label: 'Extraction accuracy' },
-  { value: '3', label: 'LLM backends' },
-  { value: '$0–$0.50', label: 'Per 1K records' },
-];
-
-const CHALLENGES = [
-  {
-    title: 'Rate limiting at scale',
-    body: 'Cloud APIs throttle at 50–500 requests/minute. Naive concurrent implementations hit limits within seconds and fail silently.',
-  },
-  {
-    title: 'Cost management',
-    body: 'Processing 10K documents costs $5–$50 depending on backend. Without routing logic, cloud bills spiral unpredictably.',
-  },
-  {
-    title: 'Reliability under failure',
-    body: 'Network timeouts, API 429s, and malformed responses are guaranteed in production. Systems that don\'t handle them corrupt output silently.',
-  },
-  {
-    title: 'Vendor lock-in',
-    body: 'Single-provider dependency creates risk. API deprecations and price changes require re-engineering instead of a configuration change.',
-  },
+const TOC = [
+  { id: 'problem', title: 'The problem' },
+  { id: 'architecture', title: 'Architecture' },
+  { id: 'backends', title: 'Three backends, one interface' },
+  { id: 'rate-limiting', title: 'Rate limiting' },
+  { id: 'validation', title: 'Output validation' },
+  { id: 'results', title: 'Results' },
+  { id: 'lessons', title: 'Lessons' },
+  { id: 'run', title: 'Run it yourself' },
 ];
 
 const BACKENDS = [
-  { backend: 'OpenAI GPT-4o-mini', throughput: '450 req/min', cost: '$0.50', bestFor: 'High-volume batch' },
-  { backend: 'Anthropic Claude Sonnet', throughput: '45 req/min', cost: '$3.00', bestFor: 'Research-intensive' },
-  { backend: 'Ollama (Qwen 2.5-32B)', throughput: 'Hardware-bound', cost: '$0', bestFor: 'Privacy-sensitive' },
-];
-
-const ACCURACY = [
-  { backend: 'Ollama (Qwen 2.5-32B)', accuracy: '98.1%' },
-  { backend: 'OpenAI (GPT-4o-mini)', accuracy: '99.2%' },
-  { backend: 'Anthropic (Claude Sonnet)', accuracy: '99.5%' },
+  { backend: 'OpenAI GPT-4o-mini', throughput: '450 requests/min', cost: '$0.50', accuracy: '99.2%', use: 'High-volume batches' },
+  { backend: 'Anthropic Claude Sonnet', throughput: '45 requests/min', cost: '$3.00', accuracy: '99.5%', use: 'Research-heavy records' },
+  { backend: 'Ollama, Qwen 2.5 32B', throughput: 'Hardware-bound', cost: '$0', accuracy: '98.1%', use: 'Privacy-sensitive data' },
 ];
 
 const RESULTS = [
-  { metric: 'Processing time (1K docs)', manual: '~100 hours', system: '~3 minutes', improvement: '2,000× faster' },
-  { metric: 'Cost per 1K docs', manual: '$2,000 (labour)', system: '$0.50 (OpenAI) / $0 (Ollama)', improvement: '99.98% reduction' },
-  { metric: 'Extraction accuracy', manual: '~95% (human error)', system: '98%+ validated', improvement: '+3%' },
-  { metric: 'Throughput', manual: '10/hour', system: '450/minute', improvement: '2,700× increase' },
-];
-
-const LEARNINGS = [
-  {
-    title: 'More workers is not always faster',
-    body: '20 workers underperforms 10 for I/O-bound LLM calls due to thread-switch overhead. Optimal worker count is empirically 2× CPU cores — always measure, never assume linearity.',
-  },
-  {
-    title: 'Token budgets bind harder than request counts',
-    body: 'Rate limit errors on well-tuned request counts usually trace to the token-per-minute cap. Dual enforcement on both constraints is necessary.',
-  },
-  {
-    title: 'LLMs require defensive parsing',
-    body: 'Without strict schema enforcement and fuzzy matching, ~2% of responses fail to parse on first attempt. Design for this — assume models will deviate.',
-  },
-  {
-    title: 'Prompt examples improve compliance 20%+',
-    body: 'Adding a single well-formed output example to the system prompt reduced first-pass parse failures by over 20% across all three backends.',
-  },
+  { metric: 'Time for 1,000 records', manual: <>~100 hours<Estimate /></>, system: '~3 minutes' },
+  { metric: 'Cost for 1,000 records', manual: <>~$2,000 in labour<Estimate /></>, system: '$0.50 (OpenAI) or $0 (Ollama)' },
+  { metric: 'Accuracy', manual: <>~95%<Estimate /></>, system: '98%+ after validation' },
+  { metric: 'Throughput', manual: <>~10 per hour<Estimate /></>, system: '450+ per minute' },
 ];
 
 export default function LLMPipelinePage() {
   return (
-    <>
-      <Nav />
-      <main id="main" className="pt-20 pb-24">
-        <div className="max-w-4xl mx-auto px-6">
-          {/* Back */}
-          <FadeIn direction="none">
-            <Link href="/#projects" className="inline-flex items-center gap-2 text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors mb-12">
-              <ArrowLeft size={14} />
-              Back to Portfolio
-            </Link>
-          </FadeIn>
-
-          {/* Header */}
-          <FadeIn>
-            <div className="flex flex-wrap gap-2 mb-6">
-              {['AI Engineering', 'Open Source', 'Production'].map((b) => (
-                <span key={b} className="font-mono text-xs tracking-widest uppercase text-[var(--text-tertiary)] border border-[var(--border-subtle)] rounded-full px-2.5 py-0.5">
-                  {b}
-                </span>
-              ))}
-            </div>
-
-            <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[var(--text-primary)] mb-4">
-              Multi-Model LLM Document Intelligence
-            </h1>
-            <p className="text-lg text-[var(--text-secondary)] leading-relaxed max-w-2xl mb-4">
-              Production document extraction pipeline — 450+ records/minute, 98%+ accuracy, and
-              three switchable LLM backends (OpenAI, Anthropic, Ollama local). Built for
-              cost-optimized batch processing at scale.
-            </p>
-            <a
-              href="https://github.com/morteza-mogharrab/llm-document-intelligence"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
-            >
-              <ExternalLink size={14} />
-              View on GitHub
+    <CaseLayout
+      project={PROJECT}
+      lead={
+        <p>
+          LLM APIs make extraction look easy in a prototype. At volume, rate limits trip within
+          seconds, costs climb, and malformed responses quietly corrupt the output. This pipeline
+          handles each of those, and switches between three model providers by configuration.
+        </p>
+      }
+      facts={[
+        { label: 'Type', value: 'Open-source project', wide: true },
+        { label: 'Role', value: 'Sole developer' },
+        { label: 'Period', value: '2025 – 2026' },
+        { label: 'Backends', value: 'OpenAI, Anthropic, Ollama', wide: true },
+        {
+          label: 'Source',
+          value: (
+            <a href={REPO} className="link" target="_blank" rel="noopener noreferrer">
+              GitHub repository
             </a>
-          </FadeIn>
+          ),
+          wide: true,
+        },
+        { label: 'Status', value: <Status tone="off">Open source</Status> },
+        { label: 'Throughput', value: '450+ records/min' },
+        { label: 'Validation', value: 'Four layers, before output', wide: true },
+      ]}
+      toc={TOC}
+      stack={['Python 3.9+', 'OpenAI SDK', 'Anthropic SDK', 'Ollama', 'ThreadPoolExecutor', 'pandas', 'tiktoken', 'Pydantic']}
+    >
+      <CaseSection id="problem" title="The problem">
+        <Points
+          items={[
+            { title: 'Rate limits', body: 'Cloud APIs throttle at 50–500 requests a minute. Naive concurrency hits the limit within seconds and fails silently.' },
+            { title: 'Cost', body: 'Ten thousand documents cost $5–$50 depending on the provider. Without routing, bills are unpredictable.' },
+            { title: 'Failures', body: 'Timeouts, 429 responses and malformed output are certain at volume. Unhandled, they corrupt the dataset without anyone noticing.' },
+            { title: 'Vendor lock-in', body: 'With one provider, a deprecation or price change means re-engineering rather than a configuration change.' },
+          ]}
+        />
+      </CaseSection>
 
-          {/* Metrics */}
-          <FadeIn delay={0.1}>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 my-10">
-              {METRICS.map((m) => (
-                <div key={m.label} className="p-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)]">
-                  <div className="text-2xl font-semibold text-[var(--text-primary)] tracking-tight">{m.value}</div>
-                  <div className="text-xs text-[var(--text-tertiary)] mt-1 leading-tight">{m.label}</div>
-                </div>
-              ))}
-            </div>
-          </FadeIn>
+      <CaseSection id="architecture" title="Architecture">
+        <Diagram
+          caption="Records flow through a worker pool, a shared rate limiter, the selected backend and four validation layers."
+          stages={[
+            { title: 'Input', nodes: [{ label: 'Structured records', detail: 'CSV batches' }] },
+            { title: 'Workers', nodes: [{ label: 'ThreadPoolExecutor', detail: 'About 2× CPU cores' }] },
+            { title: 'Limiter', nodes: [{ label: 'Token bucket', detail: 'Requests and tokens per minute' }] },
+            {
+              title: 'Backend',
+              nodes: [{ label: 'OpenAI' }, { label: 'Anthropic' }, { label: 'Ollama (local)' }],
+            },
+            { title: 'Validation', nodes: [{ label: 'Format, type, range, fuzzy match' }] },
+            { title: 'Output', nodes: [{ label: 'Validated rows' }] },
+          ]}
+        />
+      </CaseSection>
 
-          {/* Overview */}
-          <FadeIn delay={0.15}>
-            <SectionDivider number="01" title="Overview" />
-            <p className="text-base text-[var(--text-secondary)] leading-relaxed">
-              Modern enterprises process thousands of documents daily. LLM APIs offer powerful NLU,
-              but production deployment introduces problems that don&apos;t exist in prototypes: rate
-              limits hit within seconds, costs spiral unpredictably, and malformed responses corrupt
-              output datasets silently. This system solves each of those problems systematically.
-            </p>
-          </FadeIn>
-
-          {/* Engineering Challenges */}
-          <FadeIn delay={0.05}>
-            <SectionDivider number="02" title="The Engineering Challenges" />
-            <div className="grid md:grid-cols-2 gap-4">
-              {CHALLENGES.map((c, i) => (
-                <div key={i} className="p-5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)]">
-                  <p className="text-sm font-medium text-[var(--text-primary)] mb-2">{c.title}</p>
-                  <p className="text-sm text-[var(--text-secondary)] leading-relaxed">{c.body}</p>
-                </div>
-              ))}
-            </div>
-          </FadeIn>
-
-          {/* Multi-Backend Strategy */}
-          <FadeIn delay={0.05}>
-            <SectionDivider number="03" title="Multi-Backend via Strategy Pattern" />
-            <CodeBlock code={`class DocumentAnalyzer:
+      <CaseSection id="backends" title="Three backends, one interface">
+        <p>
+          A strategy pattern hides the provider. Caller code is identical for all three, so moving a
+          workload to a cheaper or private model is a configuration change.
+        </p>
+        <CodeBlock
+          label="Backend-agnostic interface"
+          code={`class DocumentAnalyzer:
     """Backend-agnostic document processing interface."""
     def analyze_document(self, row_data: dict) -> dict:
         raise NotImplementedError
 
-# Caller code — identical for all three backends
+# Caller code is identical for every backend
 analyzer = get_analyzer(backend=config.BACKEND)  # "openai" | "anthropic" | "ollama"
-result = analyzer.analyze_document(row)`} />
+result = analyzer.analyze_document(row)`}
+        />
+        <DataTable
+          caption="Backend comparison"
+          columns={[
+            { key: 'backend', label: 'Backend' },
+            { key: 'throughput', label: 'Throughput' },
+            { key: 'cost', label: 'Cost per 1,000' },
+            { key: 'accuracy', label: 'First-pass accuracy', emphasis: true },
+            { key: 'use', label: 'Best for' },
+          ]}
+          rows={BACKENDS}
+          note="At 10,000 records a day, moving from OpenAI to Ollama saves about $1,825 a year with no code changes."
+        />
+      </CaseSection>
 
-            <div className="overflow-x-auto mt-4">
-              <table className="w-full text-sm border-collapse">
-                <thead>
-                  <tr className="border-b border-[var(--border-subtle)]">
-                    {['Backend', 'Throughput', 'Cost per 1K', 'Best for'].map((h) => (
-                      <th key={h} className="text-left py-3 pr-6 text-xs uppercase tracking-wide text-[var(--text-tertiary)] font-normal">{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {BACKENDS.map((row) => (
-                    <tr key={row.backend} className="border-b border-[var(--border-subtle)]">
-                      <td className="py-3 pr-6 text-[var(--text-primary)] font-medium whitespace-nowrap">{row.backend}</td>
-                      <td className="py-3 pr-6 text-[var(--text-secondary)]">{row.throughput}</td>
-                      <td className="py-3 pr-6 text-[var(--text-secondary)]">{row.cost}</td>
-                      <td className="py-3 text-[var(--text-tertiary)]">{row.bestFor}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <p className="text-sm text-[var(--text-tertiary)] mt-3 leading-relaxed">
-              At scale (10K docs/day), switching from OpenAI to Ollama saves ~$1,825/year with no code changes.
-            </p>
-          </FadeIn>
-
-          {/* Rate Limiter */}
-          <FadeIn delay={0.05}>
-            <SectionDivider number="04" title="Thread-Safe Token Bucket Rate Limiter" />
-            <p className="text-base text-[var(--text-secondary)] leading-relaxed mb-4">
-              Token bucket algorithm with threading.Lock for mutual exclusion and sliding deque
-              window for accurate per-minute rate calculation. Dual enforcement on both request
-              count AND estimated token consumption — requests per minute is often not the binding
-              constraint.
-            </p>
-            <CodeBlock code={`class ThreadSafeRateLimiter:
+      <CaseSection id="rate-limiting" title="Rate limiting">
+        <p>
+          A token bucket guarded by a lock, with a sliding window of timestamps for an accurate
+          per-minute rate. It enforces both the request count and estimated token use, because the
+          token limit is often the one that binds.
+        </p>
+        <CodeBlock
+          label="Thread-safe limiter that enforces whichever limit is hit first"
+          code={`class ThreadSafeRateLimiter:
     def __init__(self, max_per_minute: int, tokens_per_request: int,
                  max_tokens_per_minute: int):
         self.lock = Lock()
         self.timestamps = deque()
-        # Enforce the binding constraint — whichever limit hits first
-        safe_rate = min(
+        self.safe_rate = min(
             max_per_minute,
-            int((max_tokens_per_minute / tokens_per_request) * 0.85)
+            int((max_tokens_per_minute / tokens_per_request) * 0.85),
         )
-        self.safe_rate = safe_rate
 
     def acquire(self):
         with self.lock:
@@ -229,140 +169,68 @@ result = analyzer.analyze_document(row)`} />
             while self.timestamps and now - self.timestamps[0] >= 60:
                 self.timestamps.popleft()
             if len(self.timestamps) >= self.safe_rate:
-                sleep_for = 60 - (now - self.timestamps[0])
-                time.sleep(sleep_for)
-            self.timestamps.append(time.monotonic())`} />
-            <p className="text-sm text-[var(--text-secondary)] leading-relaxed mt-3">
-              Zero rate limit errors in production, validated across 5,000+ requests. Maintaining 85% of
-              theoretical maximum throughput.
-            </p>
-          </FadeIn>
+                time.sleep(60 - (now - self.timestamps[0]))
+            self.timestamps.append(time.monotonic())`}
+        />
+        <p>
+          Across 5,000+ requests it produced no rate-limit errors while holding 85% of the theoretical
+          maximum throughput.
+        </p>
+      </CaseSection>
 
-          {/* Four-Layer Validation */}
-          <FadeIn delay={0.05}>
-            <SectionDivider number="05" title="Four-Layer Output Validation" />
-            <p className="text-base text-[var(--text-secondary)] leading-relaxed mb-6">
-              LLMs occasionally deviate from required output format. Production systems cannot
-              silently accept corrupted extractions.
-            </p>
-            <div className="space-y-3">
-              {[
-                { n: '01', title: 'Format validation', desc: 'Check for exactly 9 pipe-separated fields. Miscount triggers immediate retry with reinforced prompt.' },
-                { n: '02', title: 'Type validation', desc: 'Integers must be integers, enums must match schema. Coerce where safe ("85" → 85), reject where not.' },
-                { n: '03', title: 'Range validation', desc: 'Clamp scores to 0–100. Out-of-range values clamped with warning, not rejected.' },
-                { n: '04', title: 'Fuzzy matching', desc: '"ontario", "ON", and "Ontario" all resolve correctly. Case-insensitive enum matching prevents unnecessary failures.' },
-              ].map((item) => (
-                <div key={item.n} className="flex gap-4 p-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)]">
-                  <span className="font-mono text-xs text-[var(--text-tertiary)] flex-shrink-0">{item.n}</span>
-                  <div>
-                    <span className="text-sm font-medium text-[var(--text-primary)]">{item.title} — </span>
-                    <span className="text-sm text-[var(--text-secondary)]">{item.desc}</span>
-                  </div>
-                </div>
-              ))}
-            </div>
+      <CaseSection id="validation" title="Output validation">
+        <p>Models sometimes ignore the required format. Every response passes four checks, in order:</p>
+        <Steps
+          items={[
+            { title: 'Format', body: 'Exactly nine pipe-separated fields; a miscount retries immediately with a reinforced prompt.' },
+            { title: 'Type', body: 'Integers must be integers and enums must match the schema; coerce where safe ("85" → 85), reject where not.' },
+            { title: 'Range', body: 'Scores are clamped to 0–100 with a warning rather than rejected.' },
+            { title: 'Fuzzy match', body: '"ontario", "ON" and "Ontario" resolve to the same value, so case and abbreviations don’t cause failures.' },
+          ]}
+        />
+      </CaseSection>
 
-            {/* Parse accuracy */}
-            <div className="mt-6 overflow-x-auto">
-              <table className="text-sm border-collapse">
-                <thead>
-                  <tr className="border-b border-[var(--border-subtle)]">
-                    <th className="text-left py-3 pr-16 text-xs uppercase tracking-wide text-[var(--text-tertiary)] font-normal">Backend</th>
-                    <th className="text-left py-3 text-xs uppercase tracking-wide text-[var(--text-tertiary)] font-normal">First-pass accuracy</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {ACCURACY.map((row) => (
-                    <tr key={row.backend} className="border-b border-[var(--border-subtle)]">
-                      <td className="py-3 pr-16 text-[var(--text-secondary)]">{row.backend}</td>
-                      <td className="py-3 text-[var(--text-primary)] font-medium">{row.accuracy}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </FadeIn>
+      <CaseSection id="results" title="Results">
+        <DataTable
+          caption="Manual processing compared with the pipeline"
+          columns={[
+            { key: 'metric', label: 'Measure' },
+            { key: 'manual', label: 'Manual' },
+            { key: 'system', label: 'Pipeline', emphasis: true },
+          ]}
+          rows={RESULTS}
+          note={
+            <>
+              <span className="text-warn">est.</span> Estimated for a person doing the same extraction
+              by hand.
+            </>
+          }
+        />
+      </CaseSection>
 
-          {/* Results */}
-          <FadeIn delay={0.05}>
-            <SectionDivider number="06" title="Results" />
-            <div className="overflow-x-auto">
-              <table className="w-full text-sm border-collapse">
-                <thead>
-                  <tr className="border-b border-[var(--border-subtle)]">
-                    {['Metric', 'Manual', 'With System', 'Improvement'].map((h) => (
-                      <th key={h} className="text-left py-3 pr-6 text-xs uppercase tracking-wide text-[var(--text-tertiary)] font-normal">{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {RESULTS.map((row) => (
-                    <tr key={row.metric} className="border-b border-[var(--border-subtle)]">
-                      <td className="py-3 pr-6 text-[var(--text-primary)] font-medium whitespace-nowrap">{row.metric}</td>
-                      <td className="py-3 pr-6 text-[var(--text-tertiary)]">{row.manual}</td>
-                      <td className="py-3 pr-6 text-[var(--text-secondary)]">{row.system}</td>
-                      <td className="py-3 text-[var(--text-primary)] font-medium whitespace-nowrap">{row.improvement}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </FadeIn>
+      <CaseSection id="lessons" title="Lessons">
+        <Points
+          items={[
+            { title: 'More workers is not always faster', body: 'Twenty workers ran slower than ten for these I/O-bound calls because of thread-switching overhead. About twice the CPU core count was best — measure rather than assume.' },
+            { title: 'Token budgets bind before request counts', body: 'Rate-limit errors on a well-tuned request rate usually traced back to the tokens-per-minute cap, so both are enforced.' },
+            { title: 'Parse defensively', body: 'Without strict schemas and fuzzy matching, about 2% of responses failed to parse first time. Design for the model to deviate.' },
+            { title: 'One example in the prompt helps', body: 'Adding a single well-formed output example cut first-pass parse failures by over 20% on all three backends.' },
+          ]}
+        />
+      </CaseSection>
 
-          {/* Learnings */}
-          <FadeIn delay={0.05}>
-            <SectionDivider number="07" title="Engineering Learnings" />
-            <div className="grid md:grid-cols-2 gap-4">
-              {LEARNINGS.map((item, i) => (
-                <div key={i} className="p-5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)]">
-                  <p className="text-sm font-medium text-[var(--text-primary)] mb-2 leading-snug">{item.title}</p>
-                  <p className="text-sm text-[var(--text-secondary)] leading-relaxed">{item.body}</p>
-                </div>
-              ))}
-            </div>
-          </FadeIn>
-
-          {/* Stack + Quick start */}
-          <FadeIn delay={0.05}>
-            <SectionDivider number="08" title="Stack & Quick Start" />
-            <div className="grid md:grid-cols-2 gap-6 items-start">
-              <div>
-                <div className="flex flex-wrap gap-2 mb-4">
-                  {['Python 3.9+', 'OpenAI SDK', 'Anthropic SDK', 'Ollama', 'pandas', 'tiktoken', 'ThreadPoolExecutor', 'Pydantic'].map((tag) => (
-                    <TechPill key={tag} label={tag} />
-                  ))}
-                </div>
-              </div>
-              <CodeBlock code={`git clone https://github.com/morteza-mogharrab/llm-document-intelligence.git
+      <CaseSection id="run" title="Run it yourself">
+        <CodeBlock
+          label="Requires Python 3.9+; add an API key to .env, or use Ollama locally for free"
+          code={`git clone ${REPO}.git
 cd llm-document-intelligence && pip install -r requirements.txt
-cp env.example .env  # Add your API key
+cp env.example .env
 
-python src/document_analyzer_openai.py    # GPT-4o-mini
-python src/document_analyzer_anthropic.py # Claude Sonnet
-python src/document_analyzer_ollama.py    # Local (free)`} />
-            </div>
-          </FadeIn>
-        </div>
-      </main>
-      <Footer />
-    </>
-  );
-}
-
-function SectionDivider({ number, title }: { number: string; title: string }) {
-  return (
-    <div className="flex items-center gap-3 mb-5 mt-14">
-      <span className="font-mono text-sm text-[var(--text-tertiary)]">{number}</span>
-      <div className="h-px w-8 bg-[var(--border-default)]" />
-      <h2 className="text-lg font-medium text-[var(--text-primary)]">{title}</h2>
-    </div>
-  );
-}
-
-function CodeBlock({ code }: { code: string }) {
-  return (
-    <pre className="bg-[var(--code-bg)] border border-[var(--code-border)] rounded-lg p-5 overflow-x-auto my-4">
-      <code className="font-mono text-sm text-[var(--code-text)] whitespace-pre">{code}</code>
-    </pre>
+python src/document_analyzer_openai.py     # GPT-4o-mini
+python src/document_analyzer_anthropic.py  # Claude Sonnet
+python src/document_analyzer_ollama.py     # local, free`}
+        />
+      </CaseSection>
+    </CaseLayout>
   );
 }

@@ -1,19 +1,34 @@
 import type { Config } from 'tailwindcss';
 
+// Colours are defined once as CSS variables in app/globals.css and exposed
+// here by name, so components say what a colour is for, not what it is.
 const config: Config = {
   content: [
-    './pages/**/*.{js,ts,jsx,tsx,mdx}',
     './components/**/*.{js,ts,jsx,tsx,mdx}',
     './app/**/*.{js,ts,jsx,tsx,mdx}',
+    './lib/**/*.{js,ts}',
   ],
   theme: {
     extend: {
-      fontFamily: {
-        sans: ['var(--font-geist-sans)', 'system-ui', 'sans-serif'],
-        mono: ['var(--font-geist-mono)', 'monospace'],
+      colors: {
+        sheet: 'var(--sheet)',
+        panel: 'var(--panel)',
+        ink: 'var(--ink)',
+        graphite: 'var(--graphite)',
+        quiet: 'var(--quiet)',
+        rule: 'var(--rule)',
+        line: 'var(--line)',
+        ok: 'var(--ok)',
+        warn: 'var(--warn)',
+        focus: 'var(--focus)',
       },
-      animation: {
-        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+      fontFamily: {
+        sans: ['var(--font-archivo)', 'system-ui', 'sans-serif'],
+        mono: ['var(--font-geist-mono)', 'ui-monospace', 'monospace'],
+      },
+      maxWidth: {
+        page: '72rem',
+        prose: '40rem',
       },
     },
   },

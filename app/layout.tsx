@@ -1,76 +1,78 @@
 import type { Metadata, Viewport } from 'next';
-import { GeistSans } from 'geist/font/sans';
+import localFont from 'next/font/local';
 import { GeistMono } from 'geist/font/mono';
-import { SmoothScroll } from '@/components/layout/SmoothScroll';
-import 'lenis/dist/lenis.css';
+import { SITE } from '@/lib/site';
 import './globals.css';
 
-const SITE_URL = 'https://morteza-mogharrab.github.io';
+// Archivo variable with both weight and width axes: one family carries
+// headings (expanded), body (normal) and title-block labels (condensed).
+const archivo = localFont({
+  src: '../node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2',
+  variable: '--font-archivo',
+  weight: '100 900',
+  style: 'normal',
+  display: 'swap',
+  declarations: [{ prop: 'font-stretch', value: '62% 125%' }],
+});
 
-const DESCRIPTION =
-  "Software architect building AI-powered operational systems for Alberta's industrial sector — RAG knowledge bases, P&ID copilots, bid automation and industry intelligence. Master's in Computing Science, University of Alberta.";
+const TITLE = 'Morteza Mogharrab — Software engineer, production AI systems';
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: 'Morteza Mogharrab — Software Architect',
-  description: DESCRIPTION,
-  authors: [{ name: 'Morteza Mogharrab', url: SITE_URL }],
-  creator: 'Morteza Mogharrab',
+  metadataBase: new URL(SITE.url),
+  title: { default: TITLE, template: '%s — Morteza Mogharrab' },
+  description: SITE.description,
+  authors: [{ name: SITE.name, url: SITE.url }],
+  creator: SITE.name,
   alternates: { canonical: '/' },
   keywords: [
-    'software architect',
+    'software engineer',
+    'systems architect',
     'AI engineer',
-    'Calgary',
-    'Alberta',
-    'industrial software',
     'RAG',
     'Text-to-SQL',
     'LLM agents',
-    'LangChain',
-    'FastAPI',
-    'React',
+    'document extraction',
+    'industrial software',
     'EPCM',
     'oil and gas software',
+    'FastAPI',
+    'React',
+    'Calgary',
+    'Alberta',
   ],
   openGraph: {
-    title: 'Morteza Mogharrab — Software Architect',
-    description: "Building AI-powered operational systems for Alberta's industrial sector.",
+    title: TITLE,
+    description:
+      'Production AI systems for engineering and industrial operations: document extraction, RAG, Text-to-SQL and full-stack platforms.',
     url: '/',
-    siteName: 'Morteza Mogharrab',
+    siteName: SITE.name,
     locale: 'en_CA',
-    type: 'website',
-    images: [
-      {
-        url: '/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'Morteza Mogharrab — Software Architect, AI Systems, Industrial Applications',
-      },
-    ],
+    type: 'profile',
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Morteza Mogharrab, software engineer' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Morteza Mogharrab — Software Architect',
-    description: "Building AI-powered operational systems for Alberta's industrial sector.",
+    title: TITLE,
+    description:
+      'Production AI systems for engineering and industrial operations.',
     images: ['/og-image.png'],
   },
   robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {
-  themeColor: '#0a0a0b',
-  colorScheme: 'dark',
+  themeColor: '#eef0f0',
+  colorScheme: 'light',
 };
 
-// Structured data so search engines can show a rich profile result.
 const PERSON_JSON_LD = {
   '@context': 'https://schema.org',
   '@type': 'Person',
-  name: 'Morteza Mogharrab',
+  name: SITE.name,
   alternateName: 'Mort Mogharrab',
-  url: SITE_URL,
-  email: 'mailto:morteza.mgb@gmail.com',
-  jobTitle: 'Software Systems & AI Developer',
+  url: SITE.url,
+  email: `mailto:${SITE.email}`,
+  jobTitle: SITE.role,
   worksFor: { '@type': 'Organization', name: 'Entrek Engineering Ltd.' },
   address: {
     '@type': 'PostalAddress',
@@ -84,14 +86,12 @@ const PERSON_JSON_LD = {
     name: 'Mitacs Innovation Leader',
     recognizedBy: { '@type': 'Organization', name: 'Mitacs' },
   },
-  sameAs: [
-    'https://linkedin.com/in/morteza-mogharrab',
-    'https://github.com/morteza-mogharrab',
-  ],
+  sameAs: [SITE.linkedin, SITE.github],
   knowsAbout: [
     'Retrieval-augmented generation',
     'LLM agents',
     'Text-to-SQL',
+    'Document extraction',
     'FastAPI',
     'React',
     'PostgreSQL',
@@ -99,25 +99,18 @@ const PERSON_JSON_LD = {
   ],
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
-      <body className="font-sans">
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[var(--text-primary)] focus:text-[var(--bg-primary)] focus:text-sm"
-        >
+    <html lang="en-CA" className={`${archivo.variable} ${GeistMono.variable}`}>
+      <body className="font-sans bg-sheet text-ink">
+        <a href="#main" className="skip-link btn btn-primary">
           Skip to content
         </a>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON_JSON_LD) }}
         />
-        <SmoothScroll>{children}</SmoothScroll>
+        {children}
       </body>
     </html>
   );

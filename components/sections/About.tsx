@@ -1,88 +1,82 @@
-import { FadeIn } from '@/components/ui/FadeIn';
 import { SectionHeader } from '@/components/ui/SectionHeader';
+import { CERTIFICATIONS, EDUCATION } from '@/lib/experience';
 
-const STACK_GROUPS = [
+const SKILLS = [
+  { group: 'Backend and data', items: 'Python, FastAPI, SQLAlchemy, Alembic, PostgreSQL, Java Spring Boot, REST, GraphQL' },
+  { group: 'Frontend and mobile', items: 'React, TypeScript, Tailwind, React Native' },
   {
-    label: 'Frontend & Mobile',
-    items: 'React · React Native · TypeScript · Tailwind',
-  },
-  {
-    label: 'Backend & APIs',
-    items: 'Python · FastAPI · Java Spring Boot · PostgreSQL · SQLAlchemy · REST · GraphQL',
-  },
-  {
-    label: 'AI & Data',
+    group: 'AI and retrieval',
     items:
-      'LangChain / LangGraph · RAG Pipelines · Text-to-SQL · Vector Databases (Weaviate · Qdrant · ChromaDB) · OpenAI · Anthropic · Perplexity · Tesseract OCR',
+      'LangChain and LangGraph, RAG pipelines, Text-to-SQL, vector search (Weaviate, Qdrant, ChromaDB), OpenAI, Anthropic, Perplexity, Ollama, Tesseract OCR',
   },
-  {
-    label: 'Infrastructure',
-    items: 'AWS (VPC · EC2 · ELB · RDS · S3 · Route 53) · Docker · Nginx · Alembic · CI/CD · Azure AD SSO',
-  },
-];
-
-const RECOGNITION = [
-  { title: 'Mitacs Innovation Leader', detail: 'Mitacs · Nov 2026' },
-  { title: 'Graduate Community Engagement Award', detail: 'University of Alberta · Mar 2025' },
-];
-
-const PARAGRAPHS = [
-  "I build AI systems that turn messy operational work into production software. I'm Mort — a software architect in Calgary, focused on AI-powered platforms for Alberta's engineering and industrial sectors.",
-  "At Entrek Engineering, I'm building the firm's entire technical platform from an empty repository. The firm used to run on Microsoft 365 files, spreadsheets and email; it now has one portal with a RAG knowledge base over CAD, Excel and PDF documents, a Text-to-SQL engine, a P&ID copilot for process safety audits, bid-spread automation, automated engineering reports, an industry intelligence module that tracks clients and competitors, and an operations portal for field tickets and project financials. Work that took days, like leveling a bid or drafting a design basis memo, now takes hours. It's all deployed on AWS with Microsoft SSO and role-based access control.",
-  "Before that, I built domain-specific AI agents as an independent developer, including a compliance agent that cut audit cycles from 2 hours to 30 seconds. At Piko Digital, I worked across the full stack of a core platform (Spring Boot microservices, React and React Native, PostgreSQL, GraphQL) and helped scale it to 1,000+ daily active users. I hold a Master's in Computing Science from the University of Alberta (4.0 GPA).",
-  "What I'm best at is taking an ambiguous operational bottleneck, learning the business logic deeply, and shipping a production-grade system that replaces manual work. I'm comfortable owning the whole lifecycle, from first commit to deployed enterprise system, and I don't need perfect requirements to start.",
-  "Outside of software: I've spent years as a community music director, played piano and synthesizer since I was a teenager, and received the University of Alberta's Graduate Community Engagement Award in 2025 for volunteer work with elderly and disabled communities. Some things matter more than shipping velocity.",
+  { group: 'Infrastructure', items: 'AWS (VPC, EC2, ELB, RDS, S3, Route 53), Docker, Nginx, CI/CD, Azure AD single sign-on' },
 ];
 
 export function About() {
   return (
-    <section
-      id="about"
-      className="py-24 md:py-32 scroll-mt-16"
-    >
-      <div className="max-w-4xl mx-auto px-6">
-        <FadeIn>
-          <SectionHeader number="01" label="About" headline="I build software. I build it right." />
-        </FadeIn>
+    <section id="about" aria-labelledby="about-title" className="mx-auto max-w-page px-5 pt-24 sm:px-8 sm:pt-32">
+      <SectionHeader id="about-title" title="About" />
+      <div className="mt-10 grid gap-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
+        <div className="max-w-prose space-y-5 text-graphite">
+          <p className="text-lg leading-relaxed text-ink sm:text-xl sm:leading-relaxed">
+            I&apos;m Mort. I take an operational bottleneck that costs a team real time, learn the
+            business logic behind it, and ship the system that removes it — then keep it running.
+          </p>
+          <p>
+            At Entrek Engineering I&apos;m building the firm&apos;s whole platform: architecture,
+            frontend, backend, AI pipelines, database and cloud. Before that I built domain-specific
+            AI agents as an independent developer, and worked across the full stack of a social
+            platform at Piko Digital as it grew past 1,000 daily users.
+          </p>
+          <p>
+            I&apos;m comfortable owning the whole lifecycle, from first commit to a deployed system
+            with real users, and I don&apos;t need perfect requirements to start.
+          </p>
+          <p>
+            Outside software, I&apos;ve spent years as a community music director and have played
+            piano and synthesizer since my teens. In 2025 the University of Alberta recognised my
+            volunteer work with elderly and disabled communities with its Graduate Community
+            Engagement Award.
+          </p>
+        </div>
 
-        <div className="grid md:grid-cols-[1fr_280px] gap-12 md:gap-16 mt-12">
-          {/* Left: body copy */}
-          <div className="space-y-5">
-            {PARAGRAPHS.map((p, i) => (
-              <FadeIn key={i} delay={i * 0.05}>
-                <p className="text-base text-[var(--text-secondary)] leading-relaxed">{p}</p>
-              </FadeIn>
-            ))}
+        <div className="space-y-10">
+          <div>
+            <h3 className="type-heading text-lg">Skills</h3>
+            <dl className="mt-3 border-t border-ink">
+              {SKILLS.map((s) => (
+                <div key={s.group} className="border-b border-rule py-3">
+                  <dt className="text-[0.9375rem] font-semibold">{s.group}</dt>
+                  <dd className="mt-1 text-[0.9375rem] text-graphite">{s.items}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
 
-          {/* Right: tech stack + recognition */}
-          <FadeIn delay={0.1} className="space-y-6">
-            {STACK_GROUPS.map((group) => (
-              <div key={group.label}>
-                <p className="font-mono text-xs tracking-widest uppercase text-[var(--text-tertiary)] mb-2">
-                  {group.label}
-                </p>
-                <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
-                  {group.items}
-                </p>
-              </div>
-            ))}
-
-            {/* Recognition */}
-            <div className="mt-8 pt-8 border-t border-[var(--border-subtle)]">
-              <p className="font-mono text-xs tracking-widest uppercase text-[var(--text-tertiary)] mb-2">
-                Recognition
-              </p>
-              <ul className="space-y-3">
-                {RECOGNITION.map((r) => (
-                  <li key={r.title}>
-                    <p className="text-sm text-[var(--text-secondary)]">{r.title}</p>
-                    <p className="text-xs text-[var(--text-tertiary)] mt-1">{r.detail}</p>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </FadeIn>
+          <div>
+            <h3 className="type-heading text-lg">Education and certification</h3>
+            <ul className="mt-3 border-t border-ink">
+              {EDUCATION.map((e) => (
+                <li key={e.degree} className="border-b border-rule py-3 text-[0.9375rem]">
+                  <p className="font-semibold">
+                    {e.degree}, {e.specialization}
+                  </p>
+                  <p className="mt-1 text-graphite">
+                    {e.school}, {e.period}. GPA {e.gpa}.
+                  </p>
+                  {e.award && <p className="mt-1 text-graphite">{e.award}</p>}
+                </li>
+              ))}
+              {CERTIFICATIONS.map((c) => (
+                <li key={c.name} className="border-b border-rule py-3 text-[0.9375rem]">
+                  <p className="font-semibold">{c.name}</p>
+                  <p className="mt-1 text-graphite">
+                    {c.issuer}, issued {c.issued}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>

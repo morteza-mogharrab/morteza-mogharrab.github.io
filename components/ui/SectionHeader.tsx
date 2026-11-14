@@ -1,18 +1,19 @@
+import type { ReactNode } from 'react';
+
 interface SectionHeaderProps {
-  number: string;
-  label: string;
-  headline: string;
+  id: string;
+  title: string;
+  intro?: ReactNode;
 }
 
-export function SectionHeader({ number, label, headline }: SectionHeaderProps) {
+/** Heading for a home-page section: a heavy rule, the title, an optional intro. */
+export function SectionHeader({ id, title, intro }: SectionHeaderProps) {
   return (
-    <div>
-      <p className="font-mono text-xs tracking-widest uppercase text-[var(--text-tertiary)] mb-3">
-        {number} / {label}
-      </p>
-      <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-[var(--text-primary)]">
-        {headline}
+    <div className="border-t-2 border-ink pt-5">
+      <h2 id={id} className="type-heading text-[1.75rem] sm:text-[2.125rem]">
+        {title}
       </h2>
+      {intro && <p className="mt-3 max-w-prose text-graphite">{intro}</p>}
     </div>
   );
 }

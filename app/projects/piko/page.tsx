@@ -1,190 +1,167 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import { ArrowLeft } from 'lucide-react';
-import { FadeIn } from '@/components/ui/FadeIn';
-import { TechPill } from '@/components/ui/TechPill';
-import { Nav } from '@/components/layout/Nav';
-import { Footer } from '@/components/layout/Footer';
+import {
+  CaseLayout,
+  CaseSection,
+  CodeBlock,
+  DataTable,
+  Diagram,
+  Points,
+  SubHeading,
+} from '@/components/ui/CaseStudy';
+import { Status } from '@/components/ui/TitleBlock';
+import { PROJECTS } from '@/lib/projects';
+
+const PROJECT = PROJECTS.find((p) => p.id === 'piko')!;
+
+const DESCRIPTION =
+  'Case study: admin, analytics and cross-platform mobile work on a social platform that reached 1,000+ daily active users — dashboards over 15+ data sources, JWT and role-based access, moderation and a shared React Native component library.';
 
 export const metadata: Metadata = {
-  title: 'Piko Digital Platform — Morteza Mogharrab',
-  description:
-    'Case study: Admin dashboard and cross-platform mobile app work on a platform scaled to 1,000+ daily active users.',
+  title: 'Piko Digital platform',
+  description: DESCRIPTION,
   alternates: { canonical: '/projects/piko' },
   openGraph: {
-    title: 'Piko Digital Platform — Morteza Mogharrab',
-    description:
-      'Case study: Admin dashboard and cross-platform mobile app work on a platform scaled to 1,000+ daily active users.',
+    title: 'Piko Digital platform — Morteza Mogharrab',
+    description: DESCRIPTION,
     url: '/projects/piko',
     type: 'article',
     images: ['/og-image.png'],
   },
 };
 
-const METRICS = [
-  { value: '1,000+', label: 'Daily active users' },
-  { value: '300%', label: 'Analytics improvement' },
-  { value: '60%', label: 'Admin time saved' },
-  { value: '3', label: 'Platforms' },
+const TOC = [
+  { id: 'overview', title: 'Overview' },
+  { id: 'architecture', title: 'Architecture' },
+  { id: 'admin', title: 'Admin platform and analytics' },
+  { id: 'access', title: 'Authentication and access' },
+  { id: 'moderation', title: 'Users and moderation' },
+  { id: 'mobile', title: 'Cross-platform app' },
+  { id: 'team', title: 'Team and process' },
+  { id: 'results', title: 'Results' },
 ];
 
 const RESULTS = [
   { metric: 'Platform scale', result: '1,000+ daily active users' },
-  { metric: 'Analytics improvement', result: '300% — 15+ data sources unified' },
-  { metric: 'Admin time saved', result: '60% via automated RBAC workflows' },
-  { metric: 'Development velocity', result: '40% faster via 50+ component library' },
-  { metric: 'Moderation efficiency', result: '50% faster review cycles' },
-  { metric: 'Developer onboarding', result: '40% faster via 20+ technical SOPs' },
-  { metric: 'Video compression', result: '60–80% size reduction via FFmpeg' },
-  { metric: 'Platform coverage', result: 'iOS · Android · Web from single codebase' },
+  { metric: 'Analytics', result: '300% improvement, 15+ data sources unified' },
+  { metric: 'Admin processing time', result: '60% less, through automated role-based workflows' },
+  { metric: 'Development speed', result: '40% faster, through a 50+ component library' },
+  { metric: 'Moderation review cycles', result: '50% faster' },
+  { metric: 'Developer onboarding', result: '40% faster, through 20+ technical SOPs' },
+  { metric: 'Video size', result: '60–80% smaller with FFmpeg compression' },
+  { metric: 'Platforms', result: 'iOS, Android and web from one codebase' },
 ];
 
 export default function PikoPage() {
   return (
-    <>
-      <Nav />
-      <main id="main" className="pt-20 pb-24">
-        <div className="max-w-4xl mx-auto px-6">
-          {/* Back */}
-          <FadeIn direction="none">
-            <Link
-              href="/#projects"
-              className="inline-flex items-center gap-2 text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors mb-12"
-            >
-              <ArrowLeft size={14} />
-              Back to Portfolio
-            </Link>
-          </FadeIn>
+    <CaseLayout
+      project={PROJECT}
+      lead={
+        <p>
+          PetoKingdom (Piko) is a social platform for pet owners: profiles, community, events and
+          messaging. I worked across two of its systems — the admin platform that let a lean team run
+          it at 1,000+ daily users, and the cross-platform app those users open.
+        </p>
+      }
+      facts={[
+        { label: 'Company', value: 'Piko Digital Ltd., Edmonton', wide: true },
+        { label: 'Role', value: 'Full-stack engineer, core platform', wide: true },
+        { label: 'Period', value: 'May 2024 – Aug 2025' },
+        { label: 'Status', value: <Status tone="off">Completed</Status> },
+        { label: 'Engagement', value: 'Contract, full-time', wide: true },
+        { label: 'Mentoring', value: '3 interns, 20+ SOPs', wide: true },
+        { label: 'Source', value: 'Confidential', wide: true },
+      ]}
+      toc={TOC}
+      stack={[
+        'React 19', 'React Native 0.76', 'Expo 52', 'TypeScript', 'Material-UI', 'Redux Toolkit',
+        'Java 21', 'Spring Boot 3', 'Spring Security', 'PostgreSQL', 'Flyway', 'GraphQL', 'Apollo Client',
+        'Firebase Auth', 'LinguiJS', 'FFmpegKit', 'Docker', 'AWS SES', 'GitHub Actions',
+      ]}
+    >
+      <CaseSection id="overview" title="Overview">
+        <p>
+          The work split into two systems. The admin platform covers analytics, user management,
+          access control and moderation. The app runs on iOS, Android and the web from one React
+          Native codebase, with real-time messaging and media upload.
+        </p>
+      </CaseSection>
 
-          {/* Header */}
-          <FadeIn>
-            <div className="flex flex-wrap gap-2 mb-6">
-              {['Enterprise Platform', 'Mobile', 'Cross-Platform', 'Confidential'].map((b) => (
-                <span key={b} className="font-mono text-xs tracking-widest uppercase text-[var(--text-tertiary)] border border-[var(--border-subtle)] rounded-full px-2.5 py-0.5">
-                  {b}
-                </span>
-              ))}
-            </div>
+      <CaseSection id="architecture" title="Architecture">
+        <Diagram
+          caption="Two clients share a Spring Boot backend and PostgreSQL; real-time features run over GraphQL subscriptions."
+          stages={[
+            {
+              title: 'Clients',
+              nodes: [
+                { label: 'Admin platform', detail: 'React, Material-UI' },
+                { label: 'App', detail: 'React Native: iOS, Android, web' },
+              ],
+            },
+            {
+              title: 'API',
+              nodes: [
+                { label: 'Spring Boot 3', detail: 'REST, Spring Security' },
+                { label: 'GraphQL', detail: 'Subscriptions over WebSocket' },
+                { label: 'JWT and RBAC', detail: 'Four roles' },
+              ],
+            },
+            { title: 'Data', nodes: [{ label: 'PostgreSQL', detail: 'Flyway migrations' }] },
+            {
+              title: 'Operations',
+              nodes: [{ label: 'Docker on AWS' }, { label: 'AWS SES email' }, { label: 'GitHub Actions CI/CD' }],
+            },
+          ]}
+        />
+      </CaseSection>
 
-            <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[var(--text-primary)] mb-4">
-              Piko Digital Platform
-            </h1>
-            <p className="text-lg text-[var(--text-secondary)] leading-relaxed max-w-2xl">
-              Admin infrastructure and cross-platform mobile app work on a production social
-              platform — 1,000+ daily active users, 300% analytics improvement, 60% reduction in
-              admin overhead.
-            </p>
-          </FadeIn>
-
-          {/* Metrics */}
-          <FadeIn delay={0.1}>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 my-10">
-              {METRICS.map((m) => (
-                <div key={m.label} className="p-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)]">
-                  <div className="text-2xl font-semibold text-[var(--text-primary)] tracking-tight">{m.value}</div>
-                  <div className="text-xs text-[var(--text-tertiary)] mt-1 leading-tight">{m.label}</div>
-                </div>
-              ))}
-            </div>
-          </FadeIn>
-
-          {/* Confidentiality */}
-          <FadeIn delay={0.15}>
-            <div className="border-l-2 border-[var(--border-default)] pl-4 py-1 my-8">
-              <p className="text-sm text-[var(--text-tertiary)]">
-                Confidential internal system. Architecture, technical decisions, and measurable
-                outcomes are documented below. Screenshots and source code are not publicly
-                available due to enterprise security requirements.
-              </p>
-            </div>
-          </FadeIn>
-
-          {/* Overview */}
-          <FadeIn delay={0.2}>
-            <SectionDivider number="01" title="Overview" />
-            <p className="text-base text-[var(--text-secondary)] leading-relaxed">
-              PetoKingdom (Piko) is a social platform for pet owners — profiles, community, events,
-              messaging. This case study covers my work across two systems: the admin platform that
-              made operating a 1,000+ user production platform manageable for a lean team, and the
-              cross-platform mobile and web application that end users interact with.
-            </p>
-          </FadeIn>
-
-          {/* ── System 1: Admin Platform ────────────────────────────────────── */}
-          <FadeIn delay={0.05}>
-            <div className="mt-14 mb-2">
-              <p className="font-mono text-xs tracking-widest uppercase text-[var(--text-tertiary)] mb-1">
-                System 1
-              </p>
-              <h2 className="text-2xl font-semibold tracking-tight text-[var(--text-primary)]">
-                Admin Platform & Analytics
-              </h2>
-            </div>
-          </FadeIn>
-
-          <FadeIn delay={0.05}>
-            <SectionDivider number="02" title="Stack" />
-            <div className="grid md:grid-cols-2 gap-4">
-              {[
-                { label: 'Frontend', content: 'React 19 · TypeScript · Material-UI\nRedux · Chart.js · Plotly.js' },
-                { label: 'Backend', content: 'Java 21 · Spring Boot 3 · Spring Security\nSpring Data JPA · JWT · BCrypt' },
-                { label: 'Database', content: 'PostgreSQL · 15+ tables\nCTEs · Window functions · Flyway migrations' },
-                { label: 'Infrastructure', content: 'Docker · AWS · AWS SES\nGitHub Actions CI/CD' },
-              ].map((block) => (
-                <div key={block.label} className="p-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)]">
-                  <p className="font-mono text-xs tracking-widest uppercase text-[var(--text-tertiary)] mb-2">{block.label}</p>
-                  <pre className="text-xs text-[var(--text-secondary)] whitespace-pre-wrap font-mono leading-relaxed">{block.content}</pre>
-                </div>
-              ))}
-            </div>
-          </FadeIn>
-
-          <FadeIn delay={0.05}>
-            <SectionDivider number="03" title="Analytics Platform" />
-            <p className="text-base text-[var(--text-secondary)] leading-relaxed mb-4">
-              Unified 15+ data sources into real-time dashboards tracking DAU/MAU, registration
-              trends, user growth vs. churn, platform growth metrics, content analytics, and peak
-              activity windows. Complex SQL using CTEs and window functions.
-            </p>
-            <CodeBlock code={`-- Monthly growth with MoM comparison
-WITH monthly_stats AS (
+      <CaseSection id="admin" title="Admin platform and analytics">
+        <p>
+          Real-time dashboards unify 15+ data sources: daily and monthly active users, registrations,
+          growth against churn, content analytics and peak activity windows, built on SQL with CTEs and
+          window functions.
+        </p>
+        <CodeBlock
+          label="Monthly active users with month-over-month growth (PostgreSQL)"
+          code={`WITH monthly_stats AS (
   SELECT
-    DATE_FORMAT(created_at, '%Y-%m') AS month,
-    COUNT(DISTINCT user_id) AS active_users,
-    COUNT(*) AS total_posts,
-    LAG(COUNT(DISTINCT user_id))
-      OVER (ORDER BY DATE_FORMAT(created_at, '%Y-%m')) AS prev_month_users
+    date_trunc('month', created_at)   AS month,
+    COUNT(DISTINCT user_id)           AS active_users,
+    COUNT(*)                          AS total_posts
   FROM activities
-  WHERE created_at >= :startDate
-  GROUP BY month
+  WHERE created_at >= :start_date
+  GROUP BY 1
 )
 SELECT
-  month,
+  to_char(month, 'YYYY-MM') AS month,
   active_users,
-  ROUND(((active_users - prev_month_users) / prev_month_users) * 100, 2) AS growth_rate
+  ROUND(
+    100.0 * (active_users - LAG(active_users) OVER (ORDER BY month))
+          / NULLIF(LAG(active_users) OVER (ORDER BY month), 0),
+    2
+  ) AS growth_rate_pct
 FROM monthly_stats
-ORDER BY month DESC`} />
-          </FadeIn>
+ORDER BY month DESC;`}
+        />
+      </CaseSection>
 
-          <FadeIn delay={0.05}>
-            <SectionDivider number="04" title="JWT Authentication + 4-Tier RBAC" />
-            <p className="text-base text-[var(--text-secondary)] leading-relaxed">
-              Security infrastructure for the admin platform — stateless JWT with access +
-              refresh token rotation, BCrypt password hashing, 4-tier role hierarchy (Super Admin →
-              Viewer), granular permission system, account lockout after failed attempts, and
-              comprehensive audit logging. Automating user governance cut administrative
-              processing time by 60%. Zero security incidents post-launch.
-            </p>
-          </FadeIn>
+      <CaseSection id="access" title="Authentication and access">
+        <p>
+          Stateless JWT with access and refresh token rotation, BCrypt password hashing, a four-tier
+          role hierarchy from super admin to viewer, granular permissions, lockout after failed
+          attempts and audit logging. Automating user governance cut administrative processing time by
+          60%, with no security incidents after launch.
+        </p>
+      </CaseSection>
 
-          <FadeIn delay={0.05}>
-            <SectionDivider number="05" title="User Management System" />
-            <p className="text-base text-[var(--text-secondary)] leading-relaxed mb-4">
-              Full CRUD with server-side pagination, Specification-based filtering (role, status,
-              date range, full-text search), bulk operations, and role assignment with audit
-              trails — managing 1,000+ users without performance degradation.
-            </p>
-            <CodeBlock code={`@Service
+      <CaseSection id="moderation" title="Users and moderation">
+        <p>
+          User management with server-side pagination, specification-based filtering by role, status,
+          date range and search, bulk operations, and role changes with an audit trail — handling 1,000+
+          users without slowing down.
+        </p>
+        <CodeBlock
+          label="Composable filters with Spring Data specifications"
+          code={`@Service
 public class UserService {
   public Page<UserResponse> getUsers(
       String search, Role role, UserStatus status, Pageable pageable) {
@@ -192,152 +169,60 @@ public class UserService {
       .where(UserSpecification.hasSearchTerm(search))
       .and(UserSpecification.hasRole(role))
       .and(UserSpecification.hasStatus(status));
-    return userRepository.findAll(spec, pageable)
-      .map(this::mapToUserResponse);
+    return userRepository.findAll(spec, pageable).map(this::mapToUserResponse);
   }
-}`} />
-          </FadeIn>
+}`}
+        />
+        <p>
+          Moderation covers posts, messages, users and events, with bulk actions — ban, delete,
+          dismiss — confirmation, audit trails and trend analytics. Review cycles became 50% faster.
+        </p>
+      </CaseSection>
 
-          <FadeIn delay={0.05}>
-            <SectionDivider number="06" title="Automated Content Moderation" />
-            <p className="text-base text-[var(--text-secondary)] leading-relaxed">
-              Multi-tab report management (Posts, Messages, Users, Events) with bulk actions — ban
-              user, delete content, dismiss report — plus confirmation dialogs, audit trails, and
-              moderation trend analytics. 50% reduction in review cycle time.
-            </p>
-          </FadeIn>
-
-          {/* ── System 2: Mobile App ─────────────────────────────────────────── */}
-          <FadeIn delay={0.05}>
-            <div className="mt-14 mb-2">
-              <p className="font-mono text-xs tracking-widest uppercase text-[var(--text-tertiary)] mb-1">System 2</p>
-              <h2 className="text-2xl font-semibold tracking-tight text-[var(--text-primary)]">
-                Cross-Platform Mobile App
-              </h2>
-            </div>
-          </FadeIn>
-
-          <FadeIn delay={0.05}>
-            <SectionDivider number="07" title="Stack" />
-            <div className="grid md:grid-cols-2 gap-4">
-              {[
-                { label: 'Core', content: 'React Native 0.76 · Expo 52 · TypeScript 5.3' },
-                { label: 'State & Data', content: 'Redux Toolkit · Apollo Client · GraphQL subscriptions' },
-                { label: 'Media', content: 'Vision Camera 4 · FFmpegKit · FastImage' },
-                { label: 'Auth & i18n', content: 'Firebase Auth · Google Sign-In · Apple Auth\nLinguiJS 5 — English + Mandarin Chinese' },
-              ].map((block) => (
-                <div key={block.label} className="p-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)]">
-                  <p className="font-mono text-xs tracking-widest uppercase text-[var(--text-tertiary)] mb-2">{block.label}</p>
-                  <pre className="text-xs text-[var(--text-secondary)] whitespace-pre-wrap font-mono leading-relaxed">{block.content}</pre>
-                </div>
-              ))}
-            </div>
-          </FadeIn>
-
-          <FadeIn delay={0.05}>
-            <SectionDivider number="08" title="50+ Component Library" />
-            <p className="text-base text-[var(--text-secondary)] leading-relaxed">
-              Platform file-extension adapters (.native.tsx / .web.tsx) with shared imports — same
-              import on every platform, different renderer. Every component documented in Storybook.
-              Result: 40% faster development velocity for every subsequent feature.
-            </p>
-          </FadeIn>
-
-          <FadeIn delay={0.05}>
-            <SectionDivider number="09" title="Real-Time Social Features" />
-            <p className="text-base text-[var(--text-secondary)] leading-relaxed">
-              GraphQL subscriptions over WebSocket — instant messaging, live notifications, feed
-              updates. Apollo cache writes on subscription events (no refetch needed). Optimistic
-              UI for likes and follows.
-            </p>
-          </FadeIn>
-
-          <FadeIn delay={0.05}>
-            <SectionDivider number="10" title="Media Pipeline" />
-            <p className="text-base text-[var(--text-secondary)] leading-relaxed mb-4">
-              Image: HEIC→JPEG, 70% quality compression, chunked CDN upload. Video: FFmpeg H.264
-              compression achieving 60–80% size reduction with imperceptible quality loss at mobile
-              viewing sizes.
-            </p>
-            <CodeBlock code={`const compressVideo = async (inputPath: string): Promise<string> => {
+      <CaseSection id="mobile" title="Cross-platform app">
+        <Points
+          items={[
+            { title: 'Stack', body: 'React Native 0.76, Expo 52 and TypeScript; Redux Toolkit and Apollo Client; Vision Camera, FFmpegKit and FastImage; Firebase Auth with Google and Apple sign-in; LinguiJS for English and Mandarin.' },
+            { title: '50+ component library', body: 'Platform adapters (.native.tsx and .web.tsx) behind one import path, each component documented in Storybook. Later features were built about 40% faster.' },
+            { title: 'Real-time features', body: 'GraphQL subscriptions over WebSocket for messages, notifications and feed updates; the Apollo cache is written on each event, so nothing refetches; optimistic updates for likes and follows.' },
+          ]}
+        />
+        <SubHeading>Media pipeline</SubHeading>
+        <p>
+          Images are converted from HEIC to JPEG, compressed and uploaded in chunks. Video is compressed
+          to H.264, 60–80% smaller with no visible loss at phone sizes.
+        </p>
+        <CodeBlock
+          label="On-device video compression before upload"
+          code={`const compressVideo = async (inputPath: string): Promise<string> => {
   const output = \`\${FileSystem.cacheDirectory}v_\${Date.now()}.mp4\`;
-  // H.264 · CRF 28 · fast preset · AAC audio · web-optimised moov atom
+  // H.264, CRF 28, fast preset, AAC audio, moov atom first for streaming
   const cmd = \`-i \${inputPath} -c:v libx264 -crf 28 -preset fast \`
     + \`-c:a aac -b:a 128k -movflags +faststart \${output}\`;
   const session = await FFmpegKit.execute(cmd);
   if (ReturnCode.isSuccess(await session.getReturnCode())) return output;
   throw new Error(await session.getOutput());
-};`} />
-          </FadeIn>
+};`}
+        />
+      </CaseSection>
 
-          {/* Team & process */}
-          <FadeIn delay={0.05}>
-            <SectionDivider number="11" title="Team & Process" />
-            <p className="text-base text-[var(--text-secondary)] leading-relaxed">
-              Mentored 3 interns and authored 20+ technical SOPs, cutting developer onboarding
-              time by 40%.
-            </p>
-          </FadeIn>
+      <CaseSection id="team" title="Team and process">
+        <p>
+          I mentored three interns and wrote 20+ technical SOPs, which cut developer onboarding time
+          by 40%.
+        </p>
+      </CaseSection>
 
-          {/* Results */}
-          <FadeIn delay={0.05}>
-            <SectionDivider number="12" title="Quantitative Results" />
-            <div className="overflow-x-auto">
-              <table className="w-full text-sm border-collapse">
-                <thead>
-                  <tr className="border-b border-[var(--border-subtle)]">
-                    <th className="text-left py-3 pr-6 text-xs uppercase tracking-wide text-[var(--text-tertiary)] font-normal">Metric</th>
-                    <th className="text-left py-3 text-xs uppercase tracking-wide text-[var(--text-tertiary)] font-normal">Result</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {RESULTS.map((row) => (
-                    <tr key={row.metric} className="border-b border-[var(--border-subtle)]">
-                      <td className="py-3 pr-6 text-[var(--text-primary)] font-medium whitespace-nowrap">{row.metric}</td>
-                      <td className="py-3 text-[var(--text-secondary)]">{row.result}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </FadeIn>
-
-          {/* Full stack */}
-          <FadeIn delay={0.05}>
-            <div className="mt-12 pt-8 border-t border-[var(--border-subtle)]">
-              <p className="font-mono text-xs tracking-widest uppercase text-[var(--text-tertiary)] mb-4">Full Stack</p>
-              <div className="flex flex-wrap gap-2">
-                {[
-                  'React 19', 'React Native 0.76', 'Expo 52', 'TypeScript', 'Material-UI', 'Redux Toolkit',
-                  'Java Spring Boot 3', 'Spring Security', 'PostgreSQL', 'GraphQL', 'Apollo Client',
-                  'Firebase Auth', 'LinguiJS 5', 'FFmpegKit', 'Docker', 'AWS SES', 'GitHub Actions',
-                ].map((tag) => (
-                  <TechPill key={tag} label={tag} />
-                ))}
-              </div>
-            </div>
-          </FadeIn>
-        </div>
-      </main>
-      <Footer />
-    </>
-  );
-}
-
-function SectionDivider({ number, title }: { number: string; title: string }) {
-  return (
-    <div className="flex items-center gap-3 mb-5 mt-14">
-      <span className="font-mono text-sm text-[var(--text-tertiary)]">{number}</span>
-      <div className="h-px w-8 bg-[var(--border-default)]" />
-      <h3 className="text-lg font-medium text-[var(--text-primary)]">{title}</h3>
-    </div>
-  );
-}
-
-function CodeBlock({ code }: { code: string }) {
-  return (
-    <pre className="bg-[var(--code-bg)] border border-[var(--code-border)] rounded-lg p-5 overflow-x-auto my-4">
-      <code className="font-mono text-sm text-[var(--code-text)] whitespace-pre">{code}</code>
-    </pre>
+      <CaseSection id="results" title="Results">
+        <DataTable
+          caption="Platform results"
+          columns={[
+            { key: 'metric', label: 'Measure' },
+            { key: 'result', label: 'Result', emphasis: true },
+          ]}
+          rows={RESULTS}
+        />
+      </CaseSection>
+    </CaseLayout>
   );
 }
