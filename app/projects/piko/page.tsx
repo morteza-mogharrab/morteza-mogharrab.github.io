@@ -2,13 +2,13 @@ import type { Metadata } from 'next';
 import {
   CaseLayout,
   CaseSection,
-  CodeBlock,
   DataTable,
   Diagram,
   Points,
   SubHeading,
 } from '@/components/ui/CaseStudy';
 import { Status } from '@/components/ui/TitleBlock';
+import { Estimate } from '@/components/ui/ProjectCard';
 import { PROJECTS } from '@/lib/projects';
 
 const PROJECT = PROJECTS.find((p) => p.id === 'piko')!;
@@ -42,11 +42,11 @@ const TOC = [
 
 const RESULTS = [
   { metric: 'Platform scale', result: '1,000+ daily active users' },
-  { metric: 'Analytics', result: '300% improvement, 15+ data sources unified' },
-  { metric: 'Admin processing time', result: '60% less, through automated role-based workflows' },
-  { metric: 'Development speed', result: '40% faster, through a 50+ component library' },
-  { metric: 'Moderation review cycles', result: '50% faster' },
-  { metric: 'Developer onboarding', result: '40% faster, through 20+ technical SOPs' },
+  { metric: 'Analytics', result: '15+ data sources in one set of dashboards' },
+  { metric: 'Admin processing time', result: <>~60% less, through automated role-based workflows<Estimate /></> },
+  { metric: 'Development speed', result: <>~40% faster, through a 50+ component library<Estimate /></> },
+  { metric: 'Moderation review cycles', result: <>~50% faster<Estimate /></> },
+  { metric: 'Developer onboarding', result: <>~40% faster, through 20+ technical SOPs<Estimate /></> },
   { metric: 'Video size', result: '60–80% smaller with FFmpeg compression' },
   { metric: 'Platforms', result: 'iOS, Android and web from one codebase' },
 ];
@@ -58,13 +58,15 @@ export default function PikoPage() {
       lead={
         <p>
           PetoKingdom (Piko) is a social platform for pet owners: profiles, community, events and
-          messaging. I worked across two of its systems — the admin platform that let a lean team run
-          it at 1,000+ daily users, and the cross-platform app those users open.
+          messaging. As a full-stack engineer on the core platform team, working with a tech lead and
+          senior engineers, I contributed to two of its systems: the admin platform that let a lean
+          team run it at 1,000+ daily users, and the cross-platform app those users open.
         </p>
       }
       facts={[
         { label: 'Company', value: 'Piko Digital Ltd., Edmonton', wide: true },
-        { label: 'Role', value: 'Full-stack engineer, core platform', wide: true },
+        { label: 'Role', value: 'Full-stack engineer, core platform team', wide: true },
+        { label: 'Team', value: 'Tech lead, senior engineers, interns', wide: true },
         { label: 'Period', value: 'May 2024 – Aug 2025' },
         { label: 'Status', value: <Status tone="off">Completed</Status> },
         { label: 'Engagement', value: 'Contract, full-time', wide: true },
@@ -117,31 +119,10 @@ export default function PikoPage() {
       <CaseSection id="admin" title="Admin platform and analytics">
         <p>
           Real-time dashboards unify 15+ data sources: daily and monthly active users, registrations,
-          growth against churn, content analytics and peak activity windows, built on SQL with CTEs and
-          window functions.
+          growth against churn, content analytics and peak activity windows. The queries use
+          PostgreSQL CTEs and window functions, for example to compute month-over-month growth in
+          active users in a single pass.
         </p>
-        <CodeBlock
-          label="Monthly active users with month-over-month growth (PostgreSQL)"
-          code={`WITH monthly_stats AS (
-  SELECT
-    date_trunc('month', created_at)   AS month,
-    COUNT(DISTINCT user_id)           AS active_users,
-    COUNT(*)                          AS total_posts
-  FROM activities
-  WHERE created_at >= :start_date
-  GROUP BY 1
-)
-SELECT
-  to_char(month, 'YYYY-MM') AS month,
-  active_users,
-  ROUND(
-    100.0 * (active_users - LAG(active_users) OVER (ORDER BY month))
-          / NULLIF(LAG(active_users) OVER (ORDER BY month), 0),
-    2
-  ) AS growth_rate_pct
-FROM monthly_stats
-ORDER BY month DESC;`}
-        />
       </CaseSection>
 
       <CaseSection id="access" title="Authentication and access">
@@ -157,22 +138,9 @@ ORDER BY month DESC;`}
         <p>
           User management with server-side pagination, specification-based filtering by role, status,
           date range and search, bulk operations, and role changes with an audit trail — handling 1,000+
-          users without slowing down.
+          users without slowing down. Filters are composed from Spring Data specifications, so each
+          new criterion is one small, testable function.
         </p>
-        <CodeBlock
-          label="Composable filters with Spring Data specifications"
-          code={`@Service
-public class UserService {
-  public Page<UserResponse> getUsers(
-      String search, Role role, UserStatus status, Pageable pageable) {
-    Specification<User> spec = Specification
-      .where(UserSpecification.hasSearchTerm(search))
-      .and(UserSpecification.hasRole(role))
-      .and(UserSpecification.hasStatus(status));
-    return userRepository.findAll(spec, pageable).map(this::mapToUserResponse);
-  }
-}`}
-        />
         <p>
           Moderation covers posts, messages, users and events, with bulk actions — ban, delete,
           dismiss — confirmation, audit trails and trend analytics. Review cycles became 50% faster.
@@ -190,26 +158,16 @@ public class UserService {
         <SubHeading>Media pipeline</SubHeading>
         <p>
           Images are converted from HEIC to JPEG, compressed and uploaded in chunks. Video is compressed
-          to H.264, 60–80% smaller with no visible loss at phone sizes.
+          on the device with FFmpeg to H.264 before upload, with the file laid out for streaming,
+          60–80% smaller with no visible loss at phone sizes.
         </p>
-        <CodeBlock
-          label="On-device video compression before upload"
-          code={`const compressVideo = async (inputPath: string): Promise<string> => {
-  const output = \`\${FileSystem.cacheDirectory}v_\${Date.now()}.mp4\`;
-  // H.264, CRF 28, fast preset, AAC audio, moov atom first for streaming
-  const cmd = \`-i \${inputPath} -c:v libx264 -crf 28 -preset fast \`
-    + \`-c:a aac -b:a 128k -movflags +faststart \${output}\`;
-  const session = await FFmpegKit.execute(cmd);
-  if (ReturnCode.isSuccess(await session.getReturnCode())) return output;
-  throw new Error(await session.getOutput());
-};`}
-        />
       </CaseSection>
 
       <CaseSection id="team" title="Team and process">
         <p>
-          I mentored three interns and wrote 20+ technical SOPs, which cut developer onboarding time
-          by 40%.
+          I worked on the core platform team with a tech lead and senior engineers. I also mentored
+          three interns and wrote 20+ technical SOPs, which cut developer onboarding time by an
+          estimated 40%.
         </p>
       </CaseSection>
 
@@ -221,6 +179,11 @@ public class UserService {
             { key: 'result', label: 'Result', emphasis: true },
           ]}
           rows={RESULTS}
+          note={
+            <>
+              <span className="text-warn">est.</span> Estimated; not a controlled measurement.
+            </>
+          }
         />
       </CaseSection>
     </CaseLayout>

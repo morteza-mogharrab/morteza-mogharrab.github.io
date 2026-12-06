@@ -122,27 +122,27 @@ export const EXPERIENCE: ExperienceEntry[] = [
     period: 'May 2024 – Aug 2025',
     isCurrent: false,
     summary:
-      'Worked across the full stack of a core social platform: microservices, frontend, mobile, data layer and operations.',
+      'Full-stack engineer on the core platform team, working with a tech lead and senior engineers across Spring Boot microservices, React, React Native and PostgreSQL.',
     highlights: [
       {
         label: 'Scale',
-        text: 'Helped scale the platform to 1,000+ daily active users through microservice architecture and full-stack engineering.',
+        text: 'Contributed to a social platform that grew to 1,000+ daily active users, shipping features across the backend, web admin and mobile app.',
       },
       {
         label: 'Analytics Dashboard',
-        text: 'Built a real-time analytics dashboard aggregating 15+ data sources, a 300% improvement in analytics.',
+        text: 'Built real-time analytics dashboards aggregating 15+ data sources: active users, growth against churn, content and peak activity.',
       },
       {
         label: 'Auth & Governance',
-        text: 'Automated JWT auth and RBAC, cutting admin processing time by 60%.',
+        text: 'Built JWT authentication and role-based access workflows, cutting admin processing time by an estimated 60%.',
       },
       {
         label: 'Component Library',
-        text: '50+ React Native/TypeScript components for iOS, Android and web; 40% faster development.',
+        text: 'Contributed 50+ React Native/TypeScript components to a shared library for iOS, Android and web; later features were built an estimated 40% faster.',
       },
       {
         label: 'Mentorship',
-        text: 'Mentored 3 interns and wrote 20+ SOPs; 40% faster onboarding.',
+        text: 'Mentored 3 interns and wrote 20+ technical SOPs, cutting onboarding time by an estimated 40%.',
       },
     ],
     tags: ['Spring Boot', 'React', 'React Native', 'TypeScript', 'PostgreSQL', 'GraphQL', 'Docker'],

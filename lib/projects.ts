@@ -98,13 +98,13 @@ export const PROJECTS: Project[] = [
     kind: 'Web and mobile platform',
     context: 'Piko Digital Ltd., Edmonton',
     period: 'May 2024 – Aug 2025',
-    role: 'Full-stack engineer on the core platform team',
+    role: 'Full-stack engineer on the core platform team, working with a tech lead and senior engineers',
     status: 'completed',
     summary:
-      'Admin and analytics platform plus a cross-platform React Native app for a social platform. I built the analytics dashboards, JWT and role-based access, moderation tooling and a shared component library for iOS, Android and web.',
+      'Admin and analytics platform plus a cross-platform React Native app for a social platform. On the core team, I built analytics dashboards, JWT and role-based access, and moderation tooling, and contributed to a shared component library for iOS, Android and web.',
     outcomes: [
-      { value: '1,000+', label: 'Daily active users' },
-      { value: '60%', label: 'Less admin processing time' },
+      { value: '1,000+', label: 'Daily active users on the platform' },
+      { value: '~60%', label: 'Less admin processing time', estimate: true },
     ],
     tags: ['Spring Boot', 'React', 'React Native', 'PostgreSQL', 'GraphQL'],
     href: '/projects/piko',
