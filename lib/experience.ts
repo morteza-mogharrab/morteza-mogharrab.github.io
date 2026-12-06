@@ -43,7 +43,7 @@ export const EXPERIENCE: ExperienceEntry[] = [
     period: 'Apr 2026 – Present',
     isCurrent: true,
     summary:
-      "Building the firm's AI-integrated engineering and operations platform from scratch, replacing file- and spreadsheet-based Microsoft 365 workflows with one cloud-deployed portal.",
+      "Sole engineer building the firm's AI-integrated engineering and operations platform from an empty repository: 17 modules and 6 AI extraction engines in one cloud-deployed portal.",
     highlights: [
       {
         label: 'Enterprise AI Knowledge Base & Text-to-SQL',
@@ -51,7 +51,7 @@ export const EXPERIENCE: ExperienceEntry[] = [
       },
       {
         label: 'Industry Intelligence Platform',
-        text: 'Monitors clients, competitors and projects via LLM web research and video summaries; delivers de-duplicated findings, executive briefings, an opportunity pipeline, trend detection, an entity directory and a RAG assistant with hybrid full-text/vector search. In rollout; designed to replace an estimated ~6 hours a week of manual market monitoring.',
+        text: 'Monitors public industry news, project announcements and video content via LLM web research; delivers de-duplicated findings, executive briefings, an opportunity pipeline, trend detection, an entity directory and a RAG assistant with hybrid full-text/vector search. In rollout; designed to save an estimated ~6 hours a week of manual research.',
       },
       {
         label: 'P&ID Intelligence Copilot',
@@ -63,15 +63,15 @@ export const EXPERIENCE: ExperienceEntry[] = [
       },
       {
         label: 'Procurement & Bid Automation',
-        text: 'Parses unstructured vendor proposals, extracts technical and commercial data, and automates bid-spread leveling, comparison and validation, cutting bid leveling from an estimated ~2 days of Excel work to under an hour per package.',
+        text: 'Parses unstructured vendor proposals, extracts technical and commercial data, and automates bid-spread leveling, comparison and validation, cutting bid leveling from an estimated ~2 days of manual comparison to under an hour per package.',
       },
       {
         label: 'Operations Platform',
-        text: 'Tracks budgets, cost codes, field tickets, purchase orders, invoices and meeting minutes with real-time burn charts, replacing an estimated day of spreadsheet consolidation with live dashboards.',
+        text: 'Tracks budgets, cost codes, field tickets, purchase orders, invoices and meeting minutes with real-time burn charts, replacing an estimated day of manual consolidation with live dashboards.',
       },
       {
         label: 'Security & Cloud',
-        text: 'Microsoft SSO (Azure AD) with feature- and document-level RBAC; AWS deployment on Docker, EC2, RDS and S3 with separated staging and production environments.',
+        text: 'Microsoft single sign-on with feature- and document-level RBAC; Dockerized AWS deployment with separate staging and production environments.',
       },
     ],
     tags: [

@@ -40,7 +40,7 @@ export const FEATURED: Project = {
   role: 'Engineer responsible end to end: architecture, frontend, backend, AI, infrastructure',
   status: 'in-service',
   summary:
-    "An oil and gas EPCM firm ran its operations on Microsoft 365 files, spreadsheets and email. I'm building the platform that replaces them, from an empty repository: AI extraction for scanned documents and vendor bids, a knowledge base with cited answers and Text-to-SQL, a P&ID copilot, automated design basis reports, industry intelligence, and the operations portal around them, deployed on AWS behind Microsoft SSO.",
+    "As the sole engineer at a Calgary oil and gas EPCM firm, I'm building its operations and AI platform from an empty repository: AI extraction for scanned documents and vendor bids, a knowledge base with cited answers and Text-to-SQL, a P&ID copilot, AI-assisted design basis reports, industry intelligence, and the operations portal around them, deployed on AWS behind single sign-on.",
   outcomes: [
     { value: '2 days → <1 hr', label: 'Bid leveling per package', estimate: true },
     { value: '~2 days → ~2 hrs', label: 'First draft of a design basis memo', estimate: true },

@@ -4,7 +4,7 @@ import { SectionHeader } from '@/components/ui/SectionHeader';
 const CAPABILITIES = [
   {
     title: 'Operational platforms',
-    body: 'Full-stack systems that replace spreadsheets and email threads: budgets and cost codes, procurement, field tickets, invoices and dashboards, behind single sign-on with role-based access.',
+    body: 'Full-stack systems that replace manual, document-heavy workflows: budgets and cost codes, procurement, field tickets, invoices and dashboards, behind single sign-on with role-based access.',
     proof: [
       { label: 'Entrek platform', href: '/projects/entrek' },
       { label: 'Piko Digital', href: '/projects/piko' },

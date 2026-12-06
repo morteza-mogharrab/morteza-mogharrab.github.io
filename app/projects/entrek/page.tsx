@@ -3,7 +3,6 @@ import {
   CaseLayout,
   CaseSection,
   Callout,
-  CodeBlock,
   DataTable,
   Diagram,
   Points,
@@ -14,7 +13,7 @@ import { Estimate } from '@/components/ui/ProjectCard';
 import { FEATURED } from '@/lib/projects';
 
 const DESCRIPTION =
-  'Case study: the AI-integrated operations and knowledge platform for a Calgary oil and gas engineering firm — document extraction, RAG and Text-to-SQL, a P&ID copilot, automated reports, bid automation and industry intelligence, deployed on AWS.';
+  'Case study: the AI-integrated operations and knowledge platform I build as the sole engineer at a Calgary oil and gas engineering firm — document extraction, cited search and Text-to-SQL, a P&ID copilot, report drafting, bid comparison and industry intelligence, deployed on AWS.';
 
 export const metadata: Metadata = {
   title: 'Entrek Engineering platform',
@@ -41,44 +40,64 @@ const TOC = [
   { id: 'intelligence', title: 'Industry intelligence' },
   { id: 'security', title: 'Security and environments' },
   { id: 'decisions', title: 'Key decisions' },
-  { id: 'outcomes', title: 'Before and after' },
+  { id: 'outcomes', title: 'Impact' },
   { id: 'lessons', title: 'Lessons' },
 ];
 
 const MODULES = [
   { module: 'Knowledge base', does: 'Multi-modal document ingestion, cited chat, Text-to-SQL', ai: 'Graph retrieval, reranking, Text-to-SQL' },
-  { module: 'Report Studio', does: 'Design basis memo rewriting, revision, DOCX and PDF export', ai: 'DBM rewriting engine' },
+  { module: 'Report Studio', does: 'Design basis memo drafting, revision, DOCX and PDF export', ai: 'DBM rewriting engine' },
   { module: 'Projects', does: 'Project lifecycle, status, deliverables', ai: 'Project information form extraction' },
   { module: 'Procurement', does: 'Purchase orders, shipping, vendor quotes', ai: 'PO extraction' },
   { module: 'Bid spread', does: 'Vendor proposals, comparison tables, leveling', ai: 'Proposal extraction and leveling' },
   { module: 'Invoices', does: 'Invoice management and approval workflows', ai: 'Invoice extraction' },
   { module: 'Field tickets', does: 'Field operations documentation', ai: 'Field ticket extraction' },
-  { module: 'Cost codes', does: 'Project cost structure, client mappings', ai: 'AI categorisation' },
+  { module: 'Cost codes', does: 'Project cost structure and code mapping', ai: 'AI categorisation' },
   { module: 'Budget', does: 'Budget tracking, burn charts, reporting', ai: 'Budget extraction' },
   { module: 'P&ID copilot', does: 'Drawing analysis, topology, safety audits', ai: 'LLM agent over parsed drawings' },
   {
     module: 'Industry intelligence',
-    does: 'Client and competitor watch list, briefings, opportunity pipeline, trends, directory',
-    ai: <Status tone="warn">LLM web research and RAG assistant; in rollout</Status>,
+    does: 'Market monitoring, briefings, opportunity tracking, trends',
+    ai: <Status tone="warn">LLM web research and cited assistant; in rollout</Status>,
   },
   { module: 'Clients', does: 'Client relationship management', ai: '—' },
   { module: 'Vendors', does: 'Vendor registry and document vault', ai: '—' },
   { module: 'Documents', does: 'Folder hierarchy with document-level access', ai: '—' },
   { module: 'Dashboard', does: 'KPIs, financial charts, activity feed', ai: '—' },
   { module: 'Meeting minutes', does: 'Rich-text editor, PDF and DOCX export', ai: '—' },
-  { module: 'Users', does: 'Administration, Microsoft SSO, role-based access', ai: '—' },
+  { module: 'Users', does: 'Administration, single sign-on, role-based access', ai: '—' },
 ];
 
+/* "Manual approach" describes typical industry practice, not the firm's internal operations. */
 const OUTCOMES = [
-  { area: 'Knowledge retrieval', before: 'Searching SharePoint and OneDrive folders', after: 'Cited answers in chat', time: <>~20 min → under 1 min per question<Estimate /></> },
-  { area: 'Bid evaluation', before: 'Several Excel spreadsheets per package', after: 'One comparison with leveling assist', time: <>~2 days → under 1 hr per package<Estimate /></> },
-  { area: 'Technical reports', before: 'Rewriting design basis memos by hand in Word', after: 'AI rewrite, revise in Report Studio, export', time: <>~2 days → ~2 hrs per first draft<Estimate /></> },
-  { area: 'Engineering drawings', before: 'Static PDF and DXF files', after: 'Queryable through an LLM agent', time: <>~3 hrs → under 10 min per equipment list<Estimate /></> },
-  { area: 'Cost reporting', before: 'Consolidating spreadsheets by hand', after: 'Live dashboards with burn charts', time: <>~1 day → live<Estimate /></> },
+  { area: 'Knowledge retrieval', before: 'Manual search across shared folders', after: 'Cited answers in chat', time: <>~20 min → under 1 min per question<Estimate /></> },
+  { area: 'Bid evaluation', before: 'Manual spreadsheet comparison', after: 'One comparison with leveling assist', time: <>~2 days → under 1 hr per package<Estimate /></> },
+  { area: 'Technical reports', before: 'Drafting design basis memos by hand', after: 'AI draft, revise in Report Studio, export', time: <>~2 days → ~2 hrs per first draft<Estimate /></> },
+  { area: 'Engineering drawings', before: 'Static drawing files', after: 'Queryable through an LLM agent', time: <>~3 hrs → under 10 min per equipment list<Estimate /></> },
+  { area: 'Cost reporting', before: 'Manual consolidation', after: 'Live dashboards with burn charts', time: <>~1 day → live<Estimate /></> },
   { area: 'Invoice processing', before: 'Manual data entry', after: 'AI extraction in under 30 seconds', time: <>~10 min → under 30 s per invoice<Estimate /></> },
-  { area: 'Market intelligence', before: 'Ad hoc web searches and newsletters', after: 'Weekly briefings, pipeline and trend alerts', time: <>~6 hrs a week, once rolled out<Estimate /></> },
-  { area: 'Procurement tracking', before: 'Excel and Outlook threads', after: 'One purchase-order system with extraction', time: 'One source of truth' },
-  { area: 'Field documentation', before: 'Paper forms', after: 'Digital tickets with extraction', time: 'No re-keying' },
+  { area: 'Market intelligence', before: 'Ad hoc research', after: 'Weekly briefings and trend alerts', time: <>~6 hrs a week, once rolled out<Estimate /></> },
+  { area: 'Procurement tracking', before: 'Manual tracking', after: 'One purchase-order system with extraction', time: 'One source of truth' },
+  { area: 'Field documentation', before: 'Manual re-keying', after: 'Digital tickets with extraction', time: 'No re-keying' },
+];
+
+const EXTRACTION_STEPS = [
+  {
+    title: 'Preprocessing',
+    body: 'Each page is orientation-corrected with OCR and enhanced for contrast and resolution before it reaches the vision model.',
+  },
+  {
+    title: 'Concurrent batches',
+    body: 'Pages are processed in parallel batches, so a 70-page document takes about 25 seconds instead of about 75.',
+  },
+  {
+    title: 'Structured output',
+    body: 'A forced JSON response format and validation stop free-text replies; each call retries three times with exponential backoff on both parse and API errors.',
+  },
+  {
+    title: 'Merge rules',
+    body: 'Results from every batch are merged with field-specific rules, because the same document can state a value on one page and refine it many pages later.',
+  },
 ];
 
 const DECISIONS = [
@@ -107,8 +126,8 @@ const DECISIONS = [
     body: 'The module is designed to live inside a larger application whose database it does not own, so pgvector or a separate vector store was off the table. Embeddings are stored as float arrays and scored in code over a pre-filtered pool, combined with PostgreSQL full-text search.',
   },
   {
-    title: 'Microsoft SSO with two levels of access control',
-    body: 'The firm already lives in Microsoft 365, so Azure AD sign-in avoids a second set of credentials. Feature-level roles decide which modules a person can use; document-level roles decide which files they can see, because engineering and commercial documents have different audiences.',
+    title: 'Single sign-on with two levels of access control',
+    body: 'Signing in with the accounts staff already use avoids a second set of credentials. Feature-level roles decide which modules a person can use; document-level roles decide which files they can see, because engineering and commercial documents have different audiences.',
   },
 ];
 
@@ -119,11 +138,11 @@ const LESSONS = [
   },
   {
     title: 'Merge rules come from real documents',
-    body: 'A proposal might name the vendor on page 1 and the total on page 47. The merge strategy — first non-null for core fields, last non-null for equipment attributes — came from watching how information is spread across real files.',
+    body: 'A proposal might name the vendor on page 1 and the total on page 47. Field-specific merge rules came from studying how information is spread across real files, not from assumptions.',
   },
   {
     title: 'Keep AI engines apart from business logic',
-    body: 'proposal_engine.py cannot affect bid_spread_router.py because they share no state. Holding that line takes discipline, and it pays off when debugging late at night.',
+    body: 'Extraction engines share no state with the modules that use their output, so a fault in one cannot cascade into another. Holding that line takes discipline, and it pays off when debugging late at night.',
   },
   {
     title: 'Make the model cite, then check the citations in code',
@@ -145,20 +164,20 @@ export default function EntrekPage() {
       project={FEATURED}
       lead={
         <p>
-          An oil and gas EPCM firm in Calgary ran on Microsoft 365 files, spreadsheets and email. I&apos;m
-          building the platform that replaces them: seventeen modules, six AI extraction engines, a
-          knowledge base with cited answers and Text-to-SQL, and the operations portal around it,
-          deployed on AWS.
+          At Entrek Engineering, a Calgary oil and gas EPCM firm, I build the company&apos;s operations
+          and AI platform as its sole engineer: seventeen modules, six AI extraction engines, a
+          knowledge base with cited answers and Text-to-SQL, and the portal around it, in production
+          on AWS.
         </p>
       }
       facts={[
-        { label: 'Client', value: 'Entrek Engineering Ltd., oil and gas EPCM, Calgary', wide: true },
-        { label: 'Role', value: 'Engineer responsible end to end', wide: true },
+        { label: 'Employer', value: 'Entrek Engineering Ltd., oil and gas EPCM, Calgary', wide: true },
+        { label: 'Role', value: 'Software, Systems and AI Developer; sole engineer, end to end', wide: true },
         { label: 'Period', value: 'Apr 2026 – present' },
         { label: 'Status', value: <Status tone="ok">In service</Status> },
+        { label: 'Scope', value: '17 modules, 6 AI extraction engines', wide: true },
         { label: 'Deployment', value: 'AWS, separate staging and production', wide: true },
-        { label: 'Access', value: 'Microsoft SSO, feature and document roles', wide: true },
-        { label: 'Source', value: 'Confidential; no screenshots or code', wide: true },
+        { label: 'Source', value: 'Confidential; no screenshots, code or company data', wide: true },
       ]}
       toc={TOC}
       stack={[
@@ -166,36 +185,36 @@ export default function EntrekPage() {
         'Python 3.12', 'FastAPI', 'SQLAlchemy 2.0', 'Alembic', 'Pydantic',
         'OpenAI GPT-4 Vision', 'Perplexity Sonar', 'LangChain', 'LangGraph', 'Text-to-SQL', 'Hybrid search',
         'Tesseract OCR', 'ezdxf', 'pdfplumber', 'python-docx',
-        'PostgreSQL', 'AWS EC2', 'AWS RDS', 'AWS S3', 'Route 53', 'Docker', 'Nginx', 'Azure AD SSO',
+        'PostgreSQL', 'AWS EC2', 'AWS RDS', 'AWS S3', 'Docker', 'Nginx', 'Microsoft SSO',
       ]}
     >
       <CaseSection id="problem" title="The problem">
         <p>
-          Entrek Engineering is a Calgary oil and gas engineering and project management firm. Before
-          this system, operations ran on Microsoft 365: Excel workbooks, Outlook threads, and files
-          spread across SharePoint and OneDrive. Projects, vendors, clients, procurement, field
-          tickets, invoices and bid evaluations had no shared system of record, and much of the work
-          was re-keying data from one document into another.
+          EPCM work produces a large volume of difficult documents: scanned forms, vendor proposals
+          that run to dozens of pages, CAD drawings, and design basis memos that are rewritten for
+          every project. Across the industry, the information inside them is often re-keyed by hand
+          into separate files and tools, with no single system holding projects, procurement, costs
+          and documents together.
         </p>
         <p>
-          The documents themselves are hard: scanned forms, 70-page vendor proposals, CAD drawings,
-          and design basis memos that are rewritten for every project.
+          The goal was one platform where each document enters once, its data is extracted and
+          checked, and every team works from the same record.
         </p>
       </CaseSection>
 
       <CaseSection id="role" title="My role">
         <p>
-          I&apos;m the engineer responsible for the system end to end: architecture, frontend,
-          backend, database, AI integration, infrastructure and deployment, starting from an empty
-          repository in April 2026.
+          I&apos;m the engineer responsible for the system end to end: requirements with engineering
+          and project teams, architecture, frontend, backend, database, AI integration,
+          infrastructure and deployment, starting from an empty repository in April 2026.
         </p>
       </CaseSection>
 
       <CaseSection id="architecture" title="Architecture">
         <p>
-          Documents enter once, are extracted and validated, and land in PostgreSQL and S3. Every AI
-          feature reads from that store, and everything is delivered through one React portal behind
-          Microsoft sign-in.
+          Documents enter once, are extracted and validated, and land in a relational database and
+          object storage. Every AI feature reads from that store, and everything is delivered through
+          one React portal behind single sign-on.
         </p>
         <Diagram
           caption="System architecture. Amber marks parts of the industry intelligence module that are still in rollout."
@@ -206,7 +225,7 @@ export default function EntrekPage() {
                 { label: 'Scanned PDFs and forms' },
                 { label: 'CAD and DXF P&IDs' },
                 { label: 'Excel, PPTX, vendor proposals' },
-                { label: 'Web and video sources', status: 'warn' },
+                { label: 'Public web and video sources', status: 'warn' },
               ],
             },
             {
@@ -221,8 +240,8 @@ export default function EntrekPage() {
             {
               title: 'Storage',
               nodes: [
-                { label: 'PostgreSQL on RDS', detail: 'Records, history, embeddings' },
-                { label: 'S3', detail: 'Original documents' },
+                { label: 'PostgreSQL', detail: 'Records, history, embeddings' },
+                { label: 'Object storage', detail: 'Original documents' },
                 { label: 'Semantic and graph index' },
               ],
             },
@@ -232,7 +251,7 @@ export default function EntrekPage() {
                 { label: 'Cited answers', detail: 'RAG with reranking' },
                 { label: 'Text-to-SQL agent' },
                 { label: 'P&ID copilot' },
-                { label: 'DBM rewriting' },
+                { label: 'DBM drafting' },
                 { label: 'Briefings and trends', status: 'warn' },
               ],
             },
@@ -245,14 +264,14 @@ export default function EntrekPage() {
               ],
             },
           ]}
-          base="Microsoft SSO (Azure AD) with feature and document roles, on AWS EC2, RDS and S3 in Docker, with separate staging and production"
+          base="Single sign-on with feature and document roles, running in Docker on AWS, with separate staging and production"
         />
         <Points
           items={[
             { title: 'Frontend', body: 'React 19, TypeScript, Vite and Tailwind; Zustand, TanStack Query, Zod and React Hook Form; Recharts; Feature-Sliced Design; Report Studio as an interactive report editor.' },
-            { title: 'Backend', body: 'Python 3.12, FastAPI, SQLAlchemy 2.0, Alembic and Pydantic; PostgreSQL on RDS; S3 for files; APScheduler for notifications; a PostgreSQL job queue and worker for the intelligence module.' },
+            { title: 'Backend', body: 'Python 3.12, FastAPI, SQLAlchemy 2.0, Alembic and Pydantic; PostgreSQL; APScheduler for notifications; a PostgreSQL job queue and worker for the intelligence module.' },
             { title: 'AI and documents', body: 'GPT-4 Vision through AsyncOpenAI; LangChain and LangGraph agents; graph retrieval with LLM reranking; a Text-to-SQL engine; Perplexity Sonar for web research; Tesseract OCR, LibreOffice, ezdxf, pdfplumber, python-docx and pdf2image.' },
-            { title: 'Infrastructure', body: 'EC2, RDS, S3, Route 53 and a VPC; Docker Compose and Nginx with TLS 1.2 and 1.3; feature flags passed as build arguments.' },
+            { title: 'Infrastructure', body: 'AWS compute, managed PostgreSQL and object storage; Docker Compose and Nginx; feature flags passed as build arguments.' },
           ]}
         />
       </CaseSection>
@@ -274,26 +293,9 @@ export default function EntrekPage() {
         <p>
           The most demanding part of the system. Six engines handle different document types —
           purchase orders, invoices, field tickets, project forms, budgets and vendor proposals — with
-          the same architecture, tuned for different schemas.
+          the same architecture, tuned for different schemas. Each follows the same pipeline:
         </p>
-        <CodeBlock
-          label="Concurrent batch extraction: a 70-page document in about 25 seconds instead of 75 (simplified)"
-          code={`async def extract_document(file_path: str) -> dict:
-    pages = await load_and_preprocess_pages(file_path)
-    # Per page: orientation correction (Tesseract OSD),
-    # contrast, sharpening and upscaling, then GPT-4 Vision.
-
-    batches = [pages[i:i + 20] for i in range(0, len(pages), 20)]
-    results = await asyncio.gather(*[process_batch(b) for b in batches])
-
-    # First non-null wins for core fields,
-    # last non-null for equipment attributes.
-    return merge_results(results)`}
-        />
-        <p>
-          Each call retries three times with exponential backoff on both JSON parse errors and API
-          errors, and a forced JSON response format stops free-text replies.
-        </p>
+        <Points items={EXTRACTION_STEPS} />
       </CaseSection>
 
       <CaseSection id="knowledge" title="Knowledge base and Text-to-SQL">
@@ -313,16 +315,17 @@ export default function EntrekPage() {
         <p>
           DXF drawings are parsed deterministically: geometry is extracted, equipment classified, and
           a topology graph built. Only then does an LLM agent reason over the result, for process
-          safety audits, equipment inventories and questions. Keeping the parsing deterministic means
-          the agent reasons over facts rather than guesses.
+          safety reviews, equipment inventories and questions. Keeping the parsing deterministic
+          means the agent reasons over facts rather than guesses.
         </p>
       </CaseSection>
 
       <CaseSection id="reports" title="Design basis reports">
         <p>
-          A rewriting engine for Design Basis Memoranda paired with Report Studio, an interactive
+          A drafting engine for Design Basis Memoranda paired with Report Studio, an interactive
           editor. Engineers generate a draft from source material, revise sections with AI
-          assistance, and export DOCX or PDF.
+          assistance, and export DOCX or PDF. Engineers review and approve every section before it
+          leaves the editor.
         </p>
       </CaseSection>
 
@@ -333,30 +336,28 @@ export default function EntrekPage() {
           </Status>
         </Callout>
         <p>
-          Business development used to mean someone searching the web between projects. This module
-          watches a list of clients, competitors and projects on a schedule, using LLM web research
-          and summaries of industry videos, and turns what it finds into scored findings grouped by
-          real-world event.
+          The module monitors public industry news, project announcements and industry video content
+          on a schedule, using LLM web research, and turns what it finds into scored findings grouped
+          by real-world event.
         </p>
         <p>
           On top of the findings: executive briefings, an opportunity pipeline with owners and next
-          actions, weekly trend detection against an eight-week baseline, a directory that links every
-          mention of a project, company or person, and an assistant that answers questions with
-          hybrid full-text and vector retrieval and cites every claim. Monthly AI budgets per feature,
-          a usage ledger and rate limits keep cost predictable.
+          actions, weekly trend detection against an eight-week baseline, a directory that links
+          mentions of projects and organizations, and an assistant that answers questions with hybrid
+          full-text and vector retrieval and cites every claim. Monthly AI budgets per feature, a
+          usage ledger and rate limits keep cost predictable.
         </p>
       </CaseSection>
 
       <CaseSection id="security" title="Security and environments">
         <p>
-          Sign-in runs through Microsoft SSO (Azure AD), with feature-level and document-level
-          role-based access control on top.
+          Sign-in runs through single sign-on with the accounts staff already use, with feature-level
+          and document-level role-based access control on top, so each person sees only the modules
+          and files their role allows.
         </p>
         <p>
-          Staging and production are fully separate: their own EC2 instances, RDS databases and S3
-          buckets. Feature flags injected at Docker build time let one codebase serve both with
-          different feature sets. Nginx is configured for TLS 1.2 and 1.3, gzip, 600-second proxy
-          timeouts for long AI operations and 200 MB uploads.
+          Staging and production are fully separate environments. Feature flags injected at Docker
+          build time let one codebase serve both with different feature sets.
         </p>
       </CaseSection>
 
@@ -364,20 +365,20 @@ export default function EntrekPage() {
         <Points items={DECISIONS} />
       </CaseSection>
 
-      <CaseSection id="outcomes" title="Before and after">
+      <CaseSection id="outcomes" title="Impact">
         <DataTable
-          caption="Workflows before and after the platform"
+          caption="Typical manual workflows compared with the platform"
           columns={[
             { key: 'area', label: 'Area' },
-            { key: 'before', label: 'Before' },
-            { key: 'after', label: 'After' },
+            { key: 'before', label: 'Manual approach' },
+            { key: 'after', label: 'With the platform' },
             { key: 'time', label: 'Time', emphasis: true },
           ]}
           rows={OUTCOMES}
           note={
             <>
-              <span className="text-warn">est.</span> Estimated from typical task durations before and
-              after each workflow moved onto the platform; not a controlled measurement.
+              <span className="text-warn">est.</span> Estimated from typical task durations for each
+              workflow; not a controlled measurement.
             </>
           }
         />
